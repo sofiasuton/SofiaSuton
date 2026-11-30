@@ -457,7 +457,7 @@ function route() {
 /* Títulos gigantes: si no entran en el ancho, se achican hasta entrar */
 function fitTitles() {
   $$(".display").forEach(el => {
-    el.style.fontSize = "";
+    el.style.transition = "none"; el.style.fontSize = "";
     let fs = parseFloat(getComputedStyle(el).fontSize), i = 0;
     while (el.scrollWidth > el.clientWidth + 1 && fs > 18 && i++ < 40) { fs -= 2; el.style.fontSize = fs + "px"; }
   });
