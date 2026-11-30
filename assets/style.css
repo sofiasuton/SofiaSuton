@@ -472,3 +472,36 @@ html.has-cursor input:not([type=checkbox]):not([type=radio]):not([type=submit]):
 .ig-stats{gap:4px}
 .ig-stats span{font-size:9.5px;line-height:1.2;text-align:center}
 .ig-stats b{font-size:13.5px}
+
+/* ===== Mobile ===== */
+@media (max-width:640px){
+  section{padding:56px 0}
+  .hero{padding:28px 0 48px}
+  .hero .wrap{gap:1.6rem}
+  /* Foto: chica y arriba, con la ubicación debajo */
+  .hero .photo{order:-1;justify-self:start;width:150px;margin:0;display:flex;flex-direction:column;gap:.7rem}
+  .hero .photo::before{display:none}
+  .hero .photo img{border-radius:20px;aspect-ratio:1/1;object-position:50% 30%;box-shadow:0 14px 30px -14px rgba(40,21,28,.4)}
+  .hero .badge-open{top:-8px;inset-inline-end:-56px;font-size:.55rem;padding:.3rem .6rem;white-space:nowrap}
+  .hero .badge-loc{position:static;width:max-content;max-width:calc(100vw - 2*5%);padding:.55rem .8rem;border-radius:12px;box-shadow:none;border:1px solid var(--line)}
+  .hero .badge-loc b{font-size:.78rem}
+  .hero h1{margin:1rem 0 .3rem}
+  .hero .lead{font-size:1rem}
+  .hero .ctas{gap:.6rem}
+  /* Proyectos en 2 columnas para no scrollear de más */
+  .featured,.grid{grid-template-columns:1fr 1fr;gap:1.4rem .9rem}
+  .card .thumb{border-radius:14px}
+  .card .tag{display:none}
+  .card .thumb .tipo{top:7px;inset-inline-start:7px;font-size:.48rem;padding:.2rem .45rem;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmeta{margin-top:.6rem}
+  .card .cmeta .mono{font-size:.55rem}
+  .card h3{font-size:.85rem;line-height:1.25}
+  .creds{grid-template-columns:1fr 1fr;gap:.7rem}
+  .cred{padding:1rem}
+  /* Testimonios deslizables */
+  .tests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin-inline:-5vw;padding:0 5vw 6px;scrollbar-width:none}
+  .tests::-webkit-scrollbar{display:none}
+  .test{flex:0 0 84%;scroll-snap-align:center;padding:1.4rem}
+  .sec-head{margin-bottom:1.6rem}
+  .page-head{padding-top:40px}
+}
