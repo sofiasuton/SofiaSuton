@@ -52,19 +52,21 @@ function caseHtml(p) {
 }
 const VISIBLE = PROJECTS.filter(p => !p.inFolder && (has(p.folder) || has(p.images) || has(p.videos) || has(p.stories) || has(p.flip) || (p.phone && has(p.phone.feed)) || p.pdf));
 const coverOf = p => p.cover || p.images[0] || (p.phone && p.phone.feed[0]) || (p.stories && p.stories[0]) || "";
+const AREA_CASES = ["barracas", "safa", "orCortinas"];
+const PAGE_TITLES = { proyectos: t => t.nav.projects, servicios: t => t.nav.services, blog: t => t.nav.blog, contacto: t => t.nav.contact, privacidad: t => t.footer.privacy };
 const GROUPS = ["Apps", "Publicidad", "Branding", "Editorial", "Redes", "3D", "Otros"];
 const waDecorate = () => $$('a.btn[href^="https://wa.me"]').forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", ICON.wa); });
 
 /* ---------- Bloques compartidos ---------- */
 const card = p => {
-  const n = p.images.length, cover = coverOf(p);
-  const tag = has(p.folder) ? `${p.folder.length} ${T().projects.items}` : has(p.flip) ? "Flipbook" : has(p.videos) ? "Video" : p.phone && has(p.phone.feed) ? "Feed" : n > 1 ? `${n} ${T().projects.photos}` : p.pdf ? "PDF" : p.link ? "App ↗" : "";
+  const cover = coverOf(p), f = T().projects.fmt;
+  const tag = has(p.folder) ? f.folder : has(p.flip) ? f.flip : has(p.videos) ? f.video : p.phone && has(p.phone.feed) ? f.feed : p.pdf ? f.pdf : p.link ? (p.grupo === "Apps" ? f.app : f.web) : f.gallery;
   return `<article class="card rv" data-id="${p.id}" tabindex="0">
     <div class="thumb">
       ${has(p.folder) ? `<div class="collage">${p.folder.slice(0, 4).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
-      ${tag ? `<span class="tag">${tag}</span>` : ""}
+      ${tipoTag(p)}<span class="tag">${tag}</span>
     </div>
-    <div class="cmeta"><p class="mono">${esc(L(p, "cat"))}</p>${tipoTag(p)}</div><h3>${esc(L(p, "title"))}</h3></article>`;
+    <div class="cmeta"><p class="mono">${esc(L(p, "cat"))}</p></div><h3>${esc(L(p, "title"))}</h3></article>`;
 };
 
 const secHead = (label, title, accent, right = "", br = false) =>
@@ -102,7 +104,7 @@ const PAGES = {
     <header class="hero"><div class="wrap">
       <div>
         <span class="pill mono">${h.badge}</span>
-        <h1 class="display">SOFIA<span class="wine">SUTON</span></h1>
+        <h1 class="display">SOFÍA<span class="wine">SUTON</span></h1>
         <p class="lead">${h.subtitle}</p>
         <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${h.cta1} →</a><a class="btn btn-ghost" href="#/proyectos">${h.cta2}</a>${cvBtn()}</div>
         <div class="stats">${nums.map((n, i) => `<div><b data-count="${n}">${n}</b><span class="mono">${h.stats[i]}</span></div>`).join("")}</div>
@@ -110,7 +112,7 @@ const PAGES = {
       </div>
       <div class="photo">
         <img src="${src(PHOTO)}" alt="Sofia Suton">
-        <span class="badge-open mono">● Open</span>
+        <span class="badge-open mono">● ${h.open}</span>
         <div class="badge-loc"><span class="mono wine" style="font-size:.6rem">${h.role}</span><b>${h.location}</b></div>
       </div>
     </div></header>
@@ -180,7 +182,7 @@ const PAGES = {
     </div></header>
     <section style="padding-top:60px"><div class="wrap">
       ${secHead(s.areasLabel, s.areasTitle, s.areasAccent)}
-      <div class="areas">${s.areas.map(([tag, ti, d], i) => `<div class="area rv"><div class="ico">${icons[i]}</div><span class="mono wine">${tag}</span><h3>${ti}</h3><p>${d}</p></div>`).join("")}</div>
+      <div class="areas">${s.areas.map(([tag, ti, d], i) => { const c = byId(AREA_CASES[i]); return `<div class="area rv"><div class="ico">${icons[i]}</div><span class="mono wine">${tag}</span><h3>${ti}</h3><p>${d}</p>${c ? `<a class="area-case" href="#/proyectos/${c.id}">${T().projects.seeCase} ${esc(L(c, "title").split(" — ")[0])} →</a>` : ""}</div>`; }).join("")}</div>
     </div></section>
     <section class="alt"><div class="wrap">
       ${secHead(s.processLabel, s.processTitle, s.processAccent)}
@@ -188,7 +190,7 @@ const PAGES = {
     </div></section>
     <section><div class="wrap" style="max-width:900px">
       ${secHead(s.detailLabel, s.detailTitle, s.detailAccent)}
-      ${s.items.map(([ti, sub, items], i) => `<div class="acc rv"><button><span class="num">0${i + 1}</span><span><h3>${ti}</h3><small>${sub}</small></span><span class="pm">+</span></button>
+      ${s.items.map(([ti, sub, items], i) => `<div class="acc rv"><button><span class="num">0${i + 1}</span><span><h3>${ti}</h3></span><span class="pm">+</span></button>
         <div class="body">${items.map(([n, d]) => `<div class="item"><span><b>${n}</b><span>${d}</span></span></div>`).join("")}</div></div>`).join("")}
     </div></section>
     <section class="alt"><div class="wrap" style="max-width:900px">
@@ -439,7 +441,9 @@ function route() {
   }
   if (modal.classList.contains("open")) { modal.classList.remove("open"); document.body.style.overflow = ""; $("#mbox").innerHTML = ""; }
   const key = PAGES[page] ? page : "home";
-  document.title = "Sofía Suton — Diseñadora Gráfica Digital";
+  const tf = PAGE_TITLES[key === "post" ? "blog" : key];
+  const post = key === "blog" && arg && typeof POSTS !== "undefined" && POSTS.find(x => String(x.id) === arg);
+  document.title = post ? `${(post.title && (post.title[lang] || post.title.es)) || T().nav.blog} — Sofía Suton` : tf ? `${tf(T())} — Sofía Suton` : `Sofía Suton — ${T().hero.role}`;
   const view = $("#view");
   view.innerHTML = page === "blog" && arg ? PAGES.post(arg) : PAGES[key]();
   view.classList.remove("view"); void view.offsetWidth; view.classList.add("view");
@@ -447,7 +451,19 @@ function route() {
   $("#links").classList.remove("open");
   window.scrollTo(0, 0);
   bindPage();
+  fitTitles();
 }
+
+/* Títulos gigantes: si no entran en el ancho, se achican hasta entrar */
+function fitTitles() {
+  $$(".display").forEach(el => {
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize), i = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 18 && i++ < 40) { fs -= 2; el.style.fontSize = fs + "px"; }
+  });
+}
+addEventListener("resize", () => { clearTimeout(fitTitles.t); fitTitles.t = setTimeout(fitTitles, 120); });
+document.fonts && document.fonts.ready.then(fitTitles);
 
 function bindPage() {
   if ($("#plist")) {

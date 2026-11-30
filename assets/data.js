@@ -86,7 +86,7 @@ const PROJECTS = [
    images:["img/mindy-portada.webp"], pdf:"pdf/mindy.pdf",
    desc:"Presentación de marca para Mindy, un spa de bienestar. Diseño editorial minimalista con paleta beige y tipografías serif que transmiten calma y serenidad."},
 
-  {id:"barracas", featured:3, title:"Barracas — Manual de Marca", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+  {id:"barracas", featured:3, cover:"img/barracas-5.webp", title:"Barracas — Manual de Marca", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
    images:["img/barracas-1.webp","img/barracas-2.webp","img/barracas-3.webp","img/barracas-4.webp","img/barracas-5.webp","img/barracas-6.webp"], pdf:"pdf/barracas-manual-de-marca.pdf",
    desc:"Identidad visual completa para el barrio de Barracas. Incluye diseño de logotipo con la letra \"B\" modular y colorida, manual de marca, afiches para eventos de diseño urbano y línea de merchandising aplicada."},
 
@@ -94,7 +94,7 @@ const PROJECTS = [
    images:["img/cruda-1.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
    desc:"Identidad visual completa para Cruda, una cafetería de especialidad. Incluye diseño de logotipo, paleta cromática en tonos crudos y tierra, packaging, stickers, merchandising y menú impreso."},
 
-  {id:"sofiacampos", featured:4, title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+  {id:"sofiacampos", featured:4, cover:"img/sofia-campos-3.webp", title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
    images:["img/sofia-campos-1.webp","img/sofia-campos-2.webp","img/sofia-campos-3.webp","img/sofia-campos-4.webp","img/sofia-campos-5.webp","img/sofia-campos-6.webp","img/sofia-campos-7.webp"],
    desc:"Identidad visual completa para Sofía Campos, cantautora argentina. Incluye elementos gráficos, paleta, merch oficial, recursos para redes, afiches de tour y página web."},
 
