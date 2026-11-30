@@ -463,7 +463,8 @@ function fitTitles() {
   });
 }
 addEventListener("resize", () => { clearTimeout(fitTitles.t); fitTitles.t = setTimeout(fitTitles, 120); });
-document.fonts && document.fonts.ready.then(fitTitles);
+if (document.fonts) { document.fonts.ready.then(fitTitles); document.fonts.addEventListener("loadingdone", fitTitles); }
+addEventListener("load", fitTitles);
 
 function bindPage() {
   if ($("#plist")) {
