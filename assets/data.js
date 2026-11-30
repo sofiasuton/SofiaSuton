@@ -1,0 +1,182 @@
+/* =========================================================
+   DATOS DEL PORTFOLIO — editá acá para agregar o cambiar cosas
+   ========================================================= */
+
+// Las rutas que empiezan con "img/" o "pdf/" son archivos que están dentro del repo.
+// Las demás todavía se cargan desde Base44 (estas dos carpetas):
+const IMG = "https://media.base44.com/images/public/69fdf376bdd9b01b29ae43c0/";
+const PDF = "https://media.base44.com/files/public/69fdf376bdd9b01b29ae43c0/";
+
+const PHOTO = "img/sofia.webp";
+const WHATSAPP = "https://wa.me/5491123300347";
+const EMAIL = "sofiansuton@gmail.com";
+
+// Formulario: creá un formulario gratis en https://formspree.io y pegá acá el ID (ej: "xyzabcd").
+// Si queda vacío, el formulario abre WhatsApp con el mensaje armado.
+const FORMSPREE_ID = "";
+
+// CV para descargar (PDF dentro de la carpeta pdf/). Si queda vacío, el botón no aparece.
+const CV = { es: "", en: "", he: "" };
+
+/* ---------- PROYECTOS ----------
+   grupo: Apps | Publicidad | Branding | Editorial | Redes | Otros
+   images: galería (la primera es la portada si no hay "cover")
+   pdf: opcional, se abre en un visor
+   link: opcional, botón "Ir a la página"                       */
+const PROJECTS = [
+  {id:"safa", tipo:"personal", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
+   cover:"img/safa-logo.webp", images:["img/safa-logo.webp"],
+   desc:"Diseño UX/UI de una aplicación móvil para aprender hebreo. Interfaz en hebreo con navegación RTL, flujos de onboarding y ejercicios interactivos."},
+
+  {id:"cocaCola", inFolder:true, tipo:"academico", title:"Coca-Cola", cat:"Publicidad", grupo:"Publicidad", tools:["Photoshop","Illustrator"],
+   images:["img/cocacola.webp"],
+   desc:"Campaña publicitaria para Coca-Cola que fusiona iconografía de la marca con composiciones visuales modernas y alta carga emocional."},
+
+  {id:"nike", inFolder:true, tipo:"academico", title:"Nike", cat:"Publicidad", grupo:"Publicidad", tools:["Photoshop","Illustrator"],
+   images:["img/nike-1.webp","img/nike-2.webp"],
+   desc:"Piezas de publicidad para Nike inspiradas en la cultura del deporte urbano. Composición dinámica, tipografía bold y fotografía de alto impacto."},
+
+  {id:"squidGame", inFolder:true, tipo:"academico", title:"El Juego del Calamar", cat:"Publicidad", grupo:"Publicidad", tools:["Photoshop","Illustrator"],
+   images:["img/juego-del-calamar.webp"],
+   desc:"Poster publicitario inspirado en El Juego del Calamar. Composición de alta tensión visual con los elementos iconográficos de la serie."},
+
+  {id:"planetB", inFolder:true, tipo:"academico", title:"No Hay Planeta B", cat:"Publicidad social", grupo:"Publicidad", tools:["Illustrator"],
+   images:["img/no-hay-planeta-b.webp"],
+   desc:"Campaña de concientización ambiental con ilustración vectorial y mensajes directos sobre el cuidado del planeta. Diseño con impacto social."},
+
+  {id:"standUp", tipo:"cliente", title:"Stand Up — Asaf Yosef Molcho", cat:"Flyer · Story & Feed", grupo:"Publicidad", tools:["Photoshop","Figma"],
+   images:["img/standup-feed.webp","img/standup-story.webp"],
+   desc:"Flyer con las fechas de stand up de noviembre y diciembre 2026, adaptado a dos formatos: post para el feed (4:5) e historia de Instagram (9:16). Tipografía condensada de alto impacto y acento naranja sobre fondo negro."},
+
+  {id:"greysAnatomy", inFolder:true, tipo:"academico", title:"Grey's Anatomy", cat:"Flyer & Poster", grupo:"Publicidad", tools:["Photoshop"],
+   images:["img/greys-1.webp","img/greys-2.webp"],
+   desc:"Diseño de flyer y poster para Grey's Anatomy combinando fotografía médica con tipografía editorial y paleta de colores fría y dramática."},
+
+  {id:"sueter7", featured:1, tipo:"academico", title:"Sueter 7 — Proyecto Final", cat:"Branding · Web · Campaña", grupo:"Branding", tools:["Illustrator","Photoshop","Figma"],
+   link:"https://sueter7-villa-quien.vercel.app/", pdf:"pdf/sueter7-manual-de-marca.pdf",
+   images:["img/sueter7-1.webp","img/sueter7-2.webp","img/sueter7-3.webp","img/sueter7-4.webp","img/sueter7-5.webp","img/sueter7-6.webp","img/sueter7-7.webp","img/sueter7-8.webp","img/sueter7-9.webp","img/sueter7-10.webp","img/sueter7-11.webp","img/sueter7-12.webp","img/sueter7-13.webp","img/sueter7-14.webp","img/sueter7-15.webp","img/sueter7-16.webp","img/sueter7-17.webp","img/sueter7-18.webp","img/sueter7-19.webp","img/sueter7-20.webp","img/sueter7-21.webp","img/sueter7-22.webp","img/sueter7-23.webp","img/sueter7-24.webp","img/sueter7-25.webp","img/sueter7-26.webp","img/sueter7-27.webp"],
+   desc:"Proyecto final de Diseño Gráfico: identidad visual completa para Sueter 7, banda de Guernica. Bajo el concepto \"Lo íntimo se vuelve colectivo\", el manual abarca logo y versiones, paleta, tipografía, recursos gráficos, fotografía e ilustración, la web del disco, catálogo de merch, posteos e historias, campaña del disco, afiches de vía pública y experiencias de realidad aumentada. Trabajo en equipo con Martín Knoll, Sofía Romero y Sofía Reinoso."},
+
+  {id:"open25", title:"Open 25", cat:"Branding & UI", grupo:"Branding", tools:["Figma","Illustrator"],
+   images:["img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
+   desc:"Sistema de diseño completo para Open 25: tipografías, paleta cromática, componentes y guía de estilo que unifican toda la identidad visual de la marca."},
+
+  {id:"vorka", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/vorka-1.webp","img/vorka-2.webp","img/vorka-3.webp","img/vorka-4.webp","img/vorka-5.webp"],
+   desc:"Diseño de identidad visual completa para Vorka Digital Agency. Logotipo con tipografía texturizada y estrella característica, aplicado en múltiples versiones."},
+
+  {id:"lumina", tipo:"cliente", title:"Lúmina", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/lumina-1.webp","img/lumina-2.webp"],
+   desc:"Identidad visual y packaging para Lúmina, marca de productos premium. Diseño minimalista con dorados y texturas que transmiten lujo y sofisticación."},
+
+  {id:"damePizza", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Figma"],
+   images:["img/dame-pizza-1.webp","img/dame-pizza-2.webp","img/dame-pizza-3.webp","img/dame-pizza-4.webp"],
+   desc:"Identidad completa para Dame Pizza: logotipo, packaging de cajas, papelería y piezas digitales. Estética callejera y vibrante para una marca joven."},
+
+  {id:"narom", title:"Narom", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator"],
+   cover:"img/narom-13.webp",
+   images:["img/narom-1.webp","img/narom-2.webp","img/narom-3.webp","img/narom-4.webp","img/narom-5.webp","img/narom-6.webp","img/narom-7.webp","img/narom-8.webp","img/narom-9.webp","img/narom-10.webp","img/narom-11.webp","img/narom-12.webp","img/narom-13.webp","img/narom-14.webp"],
+   desc:"Diseño de identidad y packaging para Narom. Etiquetas, paleta de colores y manual de marca que comunican frescura y naturalidad."},
+
+  {id:"cafeteria", title:"Cafetería", cat:"UI Design & Branding", grupo:"Branding", tools:["Figma"],
+   images:["img/cafeteria-design-system.webp"], pdf:"pdf/cafeteria-pantallas.pdf",
+   desc:"Sistema de diseño y prototipo de interfaz para una cafetería: menú digital, flujos de pedido y componentes UI cohesivos con la identidad visual del local."},
+
+  {id:"mindy", title:"Mindy", cat:"Branding & Presentación", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/mindy-portada.webp"], pdf:"pdf/mindy.pdf",
+   desc:"Presentación de marca para Mindy, un spa de bienestar. Diseño editorial minimalista con paleta beige y tipografías serif que transmiten calma y serenidad."},
+
+  {id:"barracas", featured:3, title:"Barracas — Manual de Marca", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/barracas-1.webp","img/barracas-2.webp","img/barracas-3.webp","img/barracas-4.webp","img/barracas-5.webp","img/barracas-6.webp"], pdf:"pdf/barracas-manual-de-marca.pdf",
+   desc:"Identidad visual completa para el barrio de Barracas. Incluye diseño de logotipo con la letra \"B\" modular y colorida, manual de marca, afiches para eventos de diseño urbano y línea de merchandising aplicada."},
+
+  {id:"cruda", title:"Cruda", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/cruda-1.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
+   desc:"Identidad visual completa para Cruda, una cafetería de especialidad. Incluye diseño de logotipo, paleta cromática en tonos crudos y tierra, packaging, stickers, merchandising y menú impreso."},
+
+  {id:"sofiacampos", featured:4, title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/sofia-campos-1.webp","img/sofia-campos-2.webp","img/sofia-campos-3.webp","img/sofia-campos-4.webp","img/sofia-campos-5.webp","img/sofia-campos-6.webp","img/sofia-campos-7.webp"],
+   desc:"Identidad visual completa para Sofía Campos, cantautora argentina. Incluye elementos gráficos, paleta, merch oficial, recursos para redes, afiches de tour y página web."},
+
+  {id:"infografia", tipo:"academico", title:"Infografía — Flo-Jo", cat:"Infografía", grupo:"Otros", tools:["Illustrator","Photoshop"],
+   images:["img/infografia-flo-jo.webp"],
+   desc:"Infografía sobre Florence Griffith-Joyner, la mujer más rápida de la historia. Datos biográficos, récords mundiales y análisis de su técnica atlética."},
+
+  {id:"otHayim", tipo:"voluntario", title:"Ot Hayim — אות חיים", cat:"Diseño social & editorial", grupo:"Otros", tools:["Illustrator","Photoshop"],
+   images:["img/ot-hayim.webp"],
+   desc:"Proyecto conmemorativo donde diseñadores voluntarios colaboran con familias en duelo para crear tipografías digitales basadas en la letra real de sus seres queridos perdidos el 7 de octubre. Una Huella Digital."},
+
+  {id:"revista", tipo:"academico", title:"Revista — National Geographic Viajes", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
+   cover:"img/revista-1.webp", flip:["img/revista-p01.webp","img/revista-p02.webp","img/revista-p03.webp","img/revista-p04.webp","img/revista-p05.webp","img/revista-p06.webp","img/revista-p07.webp","img/revista-p08.webp","img/revista-p09.webp","img/revista-p10.webp","img/revista-p11.webp","img/revista-p12.webp","img/revista-p13.webp","img/revista-p14.webp","img/revista-p15.webp","img/revista-p16.webp"], images:["img/revista-1.webp","img/revista-2.webp","img/revista-3.webp","img/revista-4.webp","img/revista-5.webp","img/revista-6.webp","img/revista-7.webp","img/revista-8.webp","img/revista-9.webp"],
+   desc:"Diseño editorial completo de una edición especial de National Geographic Viajes sobre Israel. Portada, índice, artículos interiores y contratapa con tipografía, fotografía y layout editorial."},
+
+  {id:"studioSweatersCatalog", tipo:"cliente", inFolder:true, title:"Studio Sweaters — Catálogo", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
+   images:["img/catalogo-studio-sweaters.webp"], pdf:"pdf/catalogo-studio-sweaters.pdf",
+   desc:"Catálogo editorial para Studio Sweaters, marca de indumentaria de invierno. Diseño cálido y elegante que presenta la nueva colección de sweaters, ruanas y chalecos."},
+
+  {id:"zapatosCatalog", inFolder:true, title:"Catálogo de Calzado", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
+   images:["img/catalogo-calzado.webp"], pdf:"pdf/catalogo-calzado.pdf",
+   desc:"Catálogo de producto para una tienda de calzado. Diseño en tonos rosados con presentación limpia y ordenada de sandalias, zapatillas y crocs con precios y talles."},
+
+  {id:"cosmeticaCatalog", inFolder:true, title:"Catálogo Cosmética", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
+   images:["img/catalogo-cosmetica.webp"], pdf:"pdf/catalogo-cosmetica.pdf",
+   desc:"Catálogo interactivo multimarca para una distribuidora de cosmética premium (Pupa, Filorga y Orlane). Diseño sofisticado con fotografía de producto."},
+
+  {id:"elementosGraficos", inFolder:true, title:"Elementos Gráficos en Tendencia", cat:"Contenido educativo", grupo:"Redes", tools:["Illustrator","Photoshop"],
+   images:["img/elementos-graficos-1.webp","img/elementos-graficos-2.webp","img/elementos-graficos-3.webp","img/elementos-graficos-4.webp","img/elementos-graficos-5.webp","img/elementos-graficos-6.webp"],
+   desc:"Carrusel educativo sobre los elementos gráficos más usados en tendencia: canasto con productos, carpetas y hojas, facturas o recibos, calendarios y nostalgia tecnológica."},
+
+  {id:"graphicDesignTrends", inFolder:true, title:"2026 Graphic Design Trends", cat:"Contenido educativo", grupo:"Redes", tools:["Photoshop","Illustrator"],
+   images:["img/design-trends-1.webp","img/design-trends-2.webp","img/design-trends-3.webp","img/design-trends-4.webp","img/design-trends-5.webp"],
+   desc:"Guía visual de las principales tendencias de diseño gráfico para 2026: medios mixtos, fragmented glass effect, regreso a los clásicos y ukiyo-e."},
+
+  {id:"modasActuales", inFolder:true, title:"Modas Actuales en Diseño Gráfico", cat:"Contenido educativo", grupo:"Redes", tools:["Photoshop","Illustrator"],
+   images:["img/modas-actuales-1.webp","img/modas-actuales-2.webp","img/modas-actuales-3.webp","img/modas-actuales-4.webp","img/modas-actuales-5.webp"],
+   desc:"Exploración de las modas visuales actuales: scrapbook digital, desktop core, midcentury modern editorial e internet nostalgia."},
+
+  {id:"habilidades", inFolder:true, title:"Habilidades que Todo Diseñador Necesita", cat:"Contenido educativo", grupo:"Redes", tools:["Photoshop","Illustrator"],
+   images:["img/habilidades-1.webp","img/habilidades-2.webp","img/habilidades-3.webp","img/habilidades-4.webp","img/habilidades-5.webp","img/habilidades-6.webp"],
+   desc:"Carrusel sobre las habilidades esenciales del diseñador moderno: automatización con IA, ingeniería de prompts, pensamiento estratégico, análisis de datos y herramientas de IA."},
+  /* ---------- OR CORTINAS ----------
+     Completá con los archivos: logo/foto de perfil, posteos del feed, historias y el PDF del manual. */
+  {id:"orCortinas", featured:2, tipo:"cliente", title:"Or Cortinas", cat:"Branding & Redes Sociales", grupo:"Branding", tools:["Illustrator","Canva"], cover:"img/orc-portada.webp",
+   images:["img/orc-12.webp","img/orc-12b.webp","img/orc-12c.webp","img/orc-13.webp","img/orc-13b.webp","img/orc-13c.webp","img/orc-13d.webp","img/orc-01.webp","img/orc-02.webp","img/orc-04.webp","img/orc-11.webp","img/orc-15.webp","img/orc-17.webp","img/orc-20.webp","img/orc-24.webp","img/orc-26.webp","img/orc-30.webp"],
+   pdf:"",               // manual de marca, ej: "pdf/or-cortinas-manual.pdf"
+   phone:{handle:"or.cortinas", name:"Or Cortinas", bio:"Cortinas a medida · CABA · envíos a todo el país", avatar:"img/orc-avatar.webp", feed:["img/orc-30.webp","img/orc-29.webp","img/orc-28.webp","img/orc-27.webp","img/orc-26.webp","img/orc-25.webp","img/orc-24.webp","img/orc-23.webp","img/orc-22.webp","img/orc-21.webp","img/orc-20.webp","img/orc-19.webp","img/orc-18.webp","img/orc-17.webp","img/orc-16.webp","img/orc-15.webp","img/orc-14.webp","img/orc-13.webp","img/orc-12.webp","img/orc-11.webp","img/orc-10.webp","img/orc-09.webp","img/orc-08.webp","img/orc-07.webp","img/orc-06.webp","img/orc-05.webp","img/orc-04.webp","img/orc-03.webp","img/orc-02.webp","img/orc-01.webp"]},
+   stories:["img/orc-historia-01.webp","img/orc-historia-02.webp","img/orc-historia-03.webp","img/orc-historia-04.webp","img/orc-historia-05.webp","img/orc-historia-06.webp","img/orc-historia-07.webp","img/orc-historia-08.webp","img/orc-historia-09.webp","img/orc-historia-10.webp","img/orc-historia-11.webp"],
+   desc:"Identidad visual y comunicación en Instagram para Or Cortinas, emprendimiento de cortinas a medida. \"Or\" significa luz en hebreo: la marca gira en torno a cómo la luz entra en cada ambiente. Incluye manual de marca, plan de contenido, feed, carruseles, reels e historias destacadas."},
+
+  {id:"orCortinas3D", tipo:"cliente", title:"Or Cortinas — Modelado 3D", cat:"Modelado 3D · Blender", grupo:"3D", tools:["Blender"],
+   cover:"img/3d-luz-costados.webp", images:[],
+   videos:["video/3d-luz-costados.mp4","video/3d-lavar-lino.mp4","video/3d-3-medidas.mp4"],
+   desc:"Reels animados en Blender para el Instagram de Or Cortinas: ambientes, ventanas, cortinas y un lavarropas modelados en 3D para explicar de forma simple por qué entra luz por los costados de un blackout, cómo lavar una cortina de lino sin que encoja y las 3 medidas que hay que saber antes de encargar una cortina. Formato vertical 9:16."},
+
+  /* ---------- NESHAMÁ SHELI ---------- */
+  {id:"neshama", tipo:"cliente", title:"Neshamá Sheli", cat:"Redes Sociales · Instagram", grupo:"Redes", tools:["Canva","Figma","Photoshop"], cover:"img/neshama-portada.webp",
+   images:["img/neshama-cunio-1.webp","img/neshama-cunio-2.webp","img/neshama-cunio-3.webp","img/neshama-bibas.webp","img/neshama-despues.webp","img/neshama-simjat-tora.webp","img/neshama-tzedaka.webp","img/neshama-mezuza.webp","img/neshama-salemttino.webp","img/neshama-iair-horn.webp"],
+   phone:{handle:"neshama.latam", name:"Neshamá Shelí", bio:"Comunidad\nUn espacio para conectar 🤍\n✨ Somos Shiru y Sofi", avatar:"img/neshama-avatar.webp", posts:60, followers:"3.241", following:"2.427",
+          feed:["img/neshama-feed-01.webp","img/neshama-feed-02.webp","img/neshama-feed-03.webp","img/neshama-feed-04.webp","img/neshama-feed-05.webp","img/neshama-feed-06.webp","img/neshama-feed-07.webp","img/neshama-feed-08.webp","img/neshama-feed-09.webp","img/neshama-feed-10.webp","img/neshama-salemttino.webp","img/neshama-feed-12.webp","img/neshama-bibas.webp","img/neshama-feed-14.webp","img/neshama-cunio-1.webp","img/neshama-feed-16.webp","img/neshama-feed-17.webp","img/neshama-feed-18.webp","img/neshama-feed-19.webp","img/neshama-feed-20.webp","img/neshama-feed-21.webp"]},
+   stories:["img/neshama-iair-horn.webp"],
+   desc:"Comunidad judía en Instagram (@neshama.latam) que creamos y llevamos adelante con Shiru: diseño de carruseles, posteos, historias y reels. Series de historias del 7 de octubre (hermanos Cunio, familia Bibas, a tres años), parashá de la semana, explicaciones sobre tzedaká o mezuzá, coberturas en vivo y sorteos con marcas. Más de 3.200 seguidores y 32 mil visualizaciones en los últimos 30 días (noviembre 2026)."},
+  /* ---------- CARPETAS (agrupan proyectos; los de adentro llevan inFolder:true) ---------- */
+  {id:"conceptosPublicidad", tipo:"academico", title:"Conceptos publicitarios", cat:"Publicidad · Carpeta", grupo:"Publicidad", tools:["Photoshop","Illustrator"], images:[],
+   folder:["cocaCola","nike","squidGame","planetB","greysAnatomy"],
+   desc:"Piezas publicitarias conceptuales hechas en la facultad, sobre marcas y series reales. No son encargos de esas marcas."},
+  {id:"catalogos", title:"Catálogos", cat:"Diseño editorial · Carpeta", grupo:"Editorial", tools:["Illustrator","Photoshop"], images:[],
+   folder:["studioSweatersCatalog","zapatosCatalog","cosmeticaCatalog"],
+   desc:"Catálogos editoriales de producto: indumentaria, calzado y cosmética premium."},
+  {id:"redesContenido", title:"Contenido para redes", cat:"Redes Sociales · Carpeta", grupo:"Redes", tools:["Photoshop","Illustrator"], images:[],
+   folder:["elementosGraficos","graphicDesignTrends","modasActuales","habilidades"],
+   desc:"Carruseles educativos para Instagram sobre tendencias, herramientas y elementos gráficos del diseño contemporáneo."},
+];
+
+const WEBS = [
+  ["Merlon FL","https://merlonfl.com/"],["Farm Flow FL","https://farmflowfl.com/"],["SEO MKT LLC","https://seomktllc.com/"],
+  ["Nomi Shipping","https://www.nomishipping.com/"],["South Star Metal","https://southstarmetalllc.com/"],["Apnat Foods","https://apnatfoodsllc.com/"],
+  ["GAP Digital IT","https://www.gapdigitalit.com/"],["Five Digital FL","https://www.fivedigitalfl.com/"],["Cargo Agro FL","https://www.cargoagrofl.com/"],
+  ["Jota Tex FL","https://www.jotatexfl.com/"],["Balbrick FL","https://www.balbrickfl.com/"],["Nomi Grano","https://www.nomigrano.com/"],
+  ["Ali Estate LLC","https://www.aliestatellc.com/"],["Roland Estate","http://rolandestate.com/"],["RSC World Logistics","https://rscworldlogistics.com/"]
+];
+
+const TOOLS = ["Photoshop","Illustrator","Figma","Canva","CapCut","After Effects","Premiere Pro","InDesign","Lightroom","Blender"];
+const DISCIPLINES = ["UX Research","UI Design","Branding","Visual Identity","Motion Graphics","Editorial Design","Advertising","Social Media"];
