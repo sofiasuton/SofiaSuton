@@ -104,6 +104,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .area-case{display:inline-block;margin-top:1rem;font-weight:600;font-size:.9rem;color:var(--wine);border-bottom:1px solid currentColor}
 .area-case:hover{opacity:.75}
 .display{max-width:100%}
+.display,.display *{transition-property:opacity,transform,color,background-color,border-color!important}
 html,body{overflow-x:clip}
 .card h3{font-family:Syne;font-weight:700;font-size:1rem;margin-top:.2rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.6rem}
