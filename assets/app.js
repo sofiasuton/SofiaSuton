@@ -264,7 +264,7 @@ function renderProjects() {
   const g = $("#filters .on").dataset.g;
   const order = p => (p.featured ? p.featured : 100) * 100 + AREA_ORDER.indexOf((p.areas || [])[0]);
   if (!g) {
-    const rank = p => { const d = DESTACADOS.indexOf(p.id); return d >= 0 ? d : 50 + order(p) / 1000; };
+    const rank = p => { const d = DESTACADOS.indexOf(p.id); return d >= 0 ? d : 50 + (3000 - (+p.year || 2000)) + order(p) / 100000; };
     const list = [...VISIBLE].sort((x, y) => rank(x) - rank(y));
     el.innerHTML = `<div class="grid">${list.map(card).join("")}</div>`;
   } else {
