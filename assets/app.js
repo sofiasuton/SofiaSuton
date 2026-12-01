@@ -111,7 +111,7 @@ const PAGES = {
         <div class="socials-mini mono"><a href="https://www.instagram.com/sofiasuton.design/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sofia-suton" target="_blank" rel="noopener">LinkedIn</a><a href="#sobre-mi" data-scroll>↓ Scroll</a></div>
       </div>
       <div class="photo">
-        <img src="${src(PHOTO)}" alt="Sofia Suton">
+        <img src="${src(PHOTO)}" alt="Sofía Suton">
         <span class="badge-open mono">● ${h.open}</span>
         <div class="badge-loc"><span class="mono wine" style="font-size:.6rem">${h.role}</span><b>${h.location}</b></div>
       </div>
