@@ -78,7 +78,8 @@ function contactBlock() {
     <span class="mono">${t.label}</span>
     <h2 class="display rv">${t.title}<br><span class="wine">${t.titleAccent}</span></h2>
     <p class="lead">${t.subtitle}</p>
-    <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.cta1}</a><a class="btn btn-ghost" href="mailto:${EMAIL}">${t.cta2}</a></div>
+    <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.cta1}</a><button type="button" class="btn btn-ghost" data-goform>${t.cta2}</button></div>
+    <div class="cf-ok" id="cfok" hidden><h3>${t.thanks}</h3><p>${t.thanksSub}</p><button type="button" class="btn btn-ghost btn-sm" data-another>${t.another}</button></div>
     <form class="cf" id="cform">
       <label class="f"><span class="mono">${t.name}</span><input name="nombre" placeholder="${t.namePh}" required></label>
       <label class="f"><span class="mono">${t.email}</span><input name="email" type="email" placeholder="tu@email.com" required></label>
@@ -88,8 +89,8 @@ function contactBlock() {
     <div class="divider mono">${t.or}</div>
     <div class="channels">
       <a href="${WHATSAPP}" target="_blank" rel="noopener"><span class="ic">${ICON.wa}</span><span><span class="mono">WhatsApp</span><b>+54 9 11 2330-0347</b></span><span class="arr">↗</span></a>
-      <a href="https://instagram.com/sofisuton" target="_blank" rel="noopener"><span class="ic">${ICON.ig}</span><span><span class="mono">Instagram</span><b>@sofisuton</b></span><span class="arr">↗</span></a>
-      <a href="https://instagram.com/designlab.so" target="_blank" rel="noopener"><span class="ic">${ICON.ig}</span><span><span class="mono">${t.portfolio}</span><b>@designlab.so</b></span><span class="arr">↗</span></a>
+      <a href="https://www.linkedin.com/in/sofia-suton" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span><span class="mono">LinkedIn</span><b>Sofía Suton</b></span><span class="arr">↗</span></a>
+      <a href="https://www.instagram.com/designlab.so/" target="_blank" rel="noopener"><span class="ic">${ICON.ig}</span><span><span class="mono">Instagram</span><b>@designlab.so</b></span><span class="arr">↗</span></a>
       <a href="mailto:${EMAIL}"><span class="ic">${ICON.mail}</span><span><span class="mono">Email</span><b>${EMAIL}</b></span><span class="arr">↗</span></a>
     </div></div></section>`;
 }
@@ -108,7 +109,7 @@ const PAGES = {
         <p class="lead">${h.subtitle}</p>
         <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${h.cta1} →</a><a class="btn btn-ghost" href="#/proyectos">${h.cta2}</a>${cvBtn()}</div>
         <div class="stats">${nums.map((n, i) => `<div><b data-count="${n}">${n}</b><span class="mono">${h.stats[i]}</span></div>`).join("")}</div>
-        <div class="socials-mini mono"><a href="https://www.instagram.com/sofiasuton.design/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sofia-suton" target="_blank" rel="noopener">LinkedIn</a><a href="#sobre-mi" data-scroll>↓ Scroll</a></div>
+        <div class="socials-mini mono"><a href="https://www.instagram.com/designlab.so/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sofia-suton" target="_blank" rel="noopener">LinkedIn</a><a href="#sobre-mi" data-scroll>↓ Scroll</a></div>
       </div>
       <div class="photo">
         <img src="${src(PHOTO)}" alt="Sofía Suton">
@@ -480,18 +481,20 @@ function bindPage() {
   const f = $("#cform");
   if (f) f.addEventListener("submit", e => {
     e.preventDefault(); const d = new FormData(f), t = T().contact;
-    if (typeof FORMSPREE_ID !== "undefined" && FORMSPREE_ID) {
-      const b = f.querySelector("button[type=submit]"); b.disabled = true;
-      fetch("https://formspree.io/f/" + FORMSPREE_ID, { method: "POST", body: d, headers: { Accept: "application/json" } })
-        .then(r => { if (!r.ok) throw 0; toast(t.sent); f.reset(); })
-        .catch(() => toast(t.error))
-        .finally(() => { b.disabled = false; });
-      return;
-    }
-    const text = `Hola Sofía! Soy ${d.get("nombre")} (${d.get("email")}).\n\n${d.get("mensaje")}`;
-    window.open(`${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
-    toast("✓"); f.reset();
+    const b = f.querySelector("button[type=submit]"), label = b.innerHTML;
+    b.disabled = true; b.textContent = t.sending;
+    const url = (typeof FORMSPREE_ID !== "undefined" && FORMSPREE_ID) ? "https://formspree.io/f/" + FORMSPREE_ID : "https://formsubmit.co/ajax/" + EMAIL;
+    d.append("_subject", "Nuevo mensaje desde el portfolio — " + d.get("nombre"));
+    d.append("_template", "table"); d.append("_captcha", "false");
+    fetch(url, { method: "POST", body: d, headers: { Accept: "application/json" } })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === false || j.success === "false") throw 0; }))
+      .then(() => { f.reset(); f.hidden = true; const ok = $("#cfok"); ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); })
+      .catch(() => toast(t.error))
+      .finally(() => { b.disabled = false; b.innerHTML = label; });
   });
+  const ok = $("#cfok");
+  if (ok) ok.querySelector("[data-another]").onclick = () => { ok.hidden = true; f.hidden = false; f.querySelector("input").focus(); };
+  $$("[data-goform]").forEach(x => x.onclick = () => { const fm = $("#cform"); if (!fm) return; fm.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => fm.querySelector("input").focus({ preventScroll: true }), 450); });
   waDecorate();
   observe();
 }
@@ -628,58 +631,19 @@ setLang(lang);
   });
 })();
 
-/* ---------- Cursor flecha pixelada (solo con mouse) ---------- */
+/* ---------- Cursor: flecha nativa por CSS + etiqueta "Ver" sobre proyectos ---------- */
 (() => {
   if (!matchMedia("(pointer: fine)").matches) return;
   const c = document.getElementById("cursor"); if (!c) return;
-  // 1 = borde, 2 = relleno
-  const MAP = [
-    "1",
-    "11",
-    "121",
-    "1221",
-    "12221",
-    "122221",
-    "1222221",
-    "12222221",
-    "122222221",
-    "1222222221",
-    "12222222221",
-    "122222211111",
-    "1222122221",
-    "122112221",
-    "121 12221",
-    "11   12221",
-    "1    12221",
-    "      12221",
-    "      12221",
-    "       111"
-  ];
-  let r = "";
-  MAP.forEach((row, y) => [...row].forEach((v, x) => {
-    if (v === "1" || v === "2") r += `<rect x="${x}" y="${y}" width="1" height="1" class="${v === "1" ? "pa-o" : "pa-f"}"/>`;
-  }));
-  c.innerHTML = `<svg class="parrow" viewBox="0 0 12 20" shape-rendering="crispEdges" aria-hidden="true">${r}</svg><span class="clabel"></span>`;
-  const label = c.querySelector(".clabel");
-  document.documentElement.classList.add("has-cursor");
-  let shown = false;
-  addEventListener("mousemove", e => {
-    c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
-    if (!shown) { shown = true; c.classList.add("on"); }
-  }, { passive: true });
-  document.addEventListener("mouseleave", () => { c.classList.remove("on"); shown = false; });
+  c.innerHTML = `<span class="clabel"></span>`;
+  const label = c.firstChild;
+  let on = false;
+  addEventListener("mousemove", e => { if (on) c.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; }, { passive: true });
   document.addEventListener("mouseover", e => {
-    const t = e.target;
-    const text = t.closest("input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, [contenteditable]");
-    const big = !text && t.closest(".card, .fitem, [data-post]");
-    const link = !text && !big && t.closest("a, button, label, select, .ig-grid img, .thumbs img, .tap, [role=button]");
-    c.classList.toggle("text", !!text);
-    c.classList.toggle("big", !!big);
-    c.classList.toggle("link", !!link);
-    label.textContent = big ? (big.matches("[data-post]") ? T().projects.read : T().projects.view) : "";
+    const big = e.target.closest(".card, .fitem, [data-post]");
+    if (big) { label.textContent = big.matches("[data-post]") ? T().projects.read : T().projects.view; c.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; }
+    on = !!big; c.classList.toggle("big", on);
   });
-  addEventListener("mousedown", () => c.classList.add("press"));
-  addEventListener("mouseup", () => c.classList.remove("press"));
 })();
 
 /* ---------- Celular con scroll automático por el feed ---------- */
