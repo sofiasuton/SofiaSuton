@@ -304,6 +304,15 @@ function openProject(id) {
   modal.classList.add("open"); document.body.style.overflow = "hidden";
   drawProject();
 }
+/* Cambiar de imagen sin redibujar el modal (no vuelve arriba) */
+function showImg(p) {
+  const st = $("#stage"); if (!st) return drawProject();
+  const n = p.images.length, img = st.querySelector("img"), c = st.querySelector(".count");
+  img.src = src(p.images[cur.img]); img.alt = `${L(p, "title")} — ${cur.img + 1}`;
+  if (c) c.textContent = `${cur.img + 1} / ${n}`;
+  $$("#mbox .thumbs img").forEach(t => t.classList.toggle("on", +t.dataset.k === cur.img));
+  const on = $("#mbox .thumbs img.on"), tb = $("#mbox .thumbs"); if (on && tb) tb.scrollLeft = on.offsetLeft - tb.clientWidth / 2 + on.clientWidth / 2;
+}
 function afterDraw(id) {
   try { history.replaceState(null, "", "#/proyectos/" + id); } catch (e) {}
   const c = $("#mbox .mclose"); if (c) c.focus({ preventScroll: true });
@@ -339,14 +348,6 @@ function drawProject() {
   $("#mbox").className = "mbox";
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
     ${cur.parent ? `<button class="mback" data-back>‹ ${esc(L(byId(cur.parent.list[cur.parent.i]), "title"))}</button>` : ""}
-    <div class="minfo mtop${cur.parent ? " has-back" : ""}">
-      <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
-      <h3 id="mtitle">${esc(L(p, "title"))}</h3>
-      ${p.tools.length ? `<div class="tools">${p.tools.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
-      <p>${esc(L(p, "desc"))}</p>
-      ${notaOf(p)}
-      ${caseHtml(p)}
-    </div>
     ${showcase ? `<div class="showcase">
         ${feed ? `<div><span class="mono">${t.feedLabel}</span>${phoneProfile(p)}</div>` : ""}
         ${has(p.stories) ? `<div><span class="mono">${t.stories}</span><div id="storybox">${phoneStories(p)}</div></div>` : ""}
@@ -360,6 +361,14 @@ function drawProject() {
       ${n > 1 ? `<button class="nav p" data-img="-1" aria-label="Anterior">‹</button><button class="nav n" data-img="1" aria-label="Siguiente">›</button><span class="count">${cur.img + 1} / ${n}</span>` : ""}
     </div>
     ${n > 1 ? `<div class="thumbs">${p.images.map((im, k) => `<img src="${thumb(im)}" data-k="${k}" class="${k === cur.img ? "on" : ""}" alt="">`).join("")}</div>` : ""}` : ""}
+    <div class="minfo mtop mdesc">
+      <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
+      <h3 id="mtitle">${esc(L(p, "title"))}</h3>
+      ${p.tools.length ? `<div class="tools">${p.tools.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+      <p>${esc(L(p, "desc"))}</p>
+      ${notaOf(p)}
+      ${caseHtml(p)}
+    </div>
     <div class="minfo mbottom">
       <div class="mact">
         ${p.pdf ? `<button class="btn btn-ghost" data-pdf="${p.id}">${t.seePdf}</button>` : ""}
@@ -422,8 +431,8 @@ modal.addEventListener("click", e => {
   if (bk && book) return bk.dataset.book > 0 ? book.flipNext() : book.flipPrev();
   if (fd) { $("#mbox").insertAdjacentHTML("beforeend", `<div class="zoom" data-zoom><img src="${src(p.phone.feed[+fd.dataset.feed])}" alt=""></div>`); return; }
   const im = e.target.closest("[data-img]"), th = e.target.closest("[data-k]"), pr = e.target.closest("[data-proj]"), pdf = e.target.closest("[data-pdf]");
-  if (im) { cur.img = (cur.img + +im.dataset.img + p.images.length) % p.images.length; drawProject(); }
-  if (th) { cur.img = +th.dataset.k; drawProject(); }
+  if (im) { cur.img = (cur.img + +im.dataset.img + p.images.length) % p.images.length; showImg(p); }
+  if (th) { cur.img = +th.dataset.k; showImg(p); }
   if (pr) { cur.i = (cur.i + +pr.dataset.proj + cur.list.length) % cur.list.length; cur.img = 0; cur.story = 0; drawProject(); }
   if (pdf) openPdf(pdf.dataset.pdf);
 });

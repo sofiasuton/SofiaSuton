@@ -555,3 +555,5 @@ form.cf[hidden]{display:none}
 .cf-fail{border-color:var(--line)}
 .cf-fail .ctas{margin-bottom:.8rem}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+.minfo.mtop.mdesc{border-bottom:0;border-top:1px solid var(--line);padding:1.4rem 4.2rem .4rem 1.6rem}
+[dir=rtl] .minfo.mtop.mdesc{padding:1.4rem 1.6rem .4rem 4.2rem}
