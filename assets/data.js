@@ -45,8 +45,8 @@ const PROJECTS = [
    images:["img/no-hay-planeta-b.webp"],
    desc:"Campaña de concientización ambiental con ilustración vectorial y mensajes directos sobre el cuidado del planeta. Diseño con impacto social."},
 
-  {id:"standUp", tipo:"cliente", title:"Stand Up — Asaf Yosef Molcho", cat:"Flyer · Story & Feed", grupo:"Publicidad", tools:["Photoshop","Figma"],
-   images:["img/standup-feed.webp","img/standup-story.webp"],
+  {id:"standUp", cover:"img/standup-mockup.webp", tipo:"cliente", title:"Stand Up — Asaf Yosef Molcho", cat:"Flyer · Story & Feed", grupo:"Publicidad", tools:["Photoshop","Figma"],
+   images:["img/standup-mockup.webp","img/standup-feed.webp","img/standup-story.webp"],
    desc:"Flyer con las fechas de stand up de noviembre y diciembre 2026, adaptado a dos formatos: post para el feed (4:5) e historia de Instagram (9:16). Tipografía condensada de alto impacto y acento naranja sobre fondo negro."},
 
   {id:"greysAnatomy", inFolder:true, tipo:"academico", title:"Grey's Anatomy", cat:"Flyer & Poster", grupo:"Publicidad", tools:["Photoshop"],
@@ -58,8 +58,8 @@ const PROJECTS = [
    images:["img/sueter7-1.webp","img/sueter7-2.webp","img/sueter7-3.webp","img/sueter7-4.webp","img/sueter7-5.webp","img/sueter7-6.webp","img/sueter7-7.webp","img/sueter7-8.webp","img/sueter7-9.webp","img/sueter7-10.webp","img/sueter7-11.webp","img/sueter7-12.webp","img/sueter7-13.webp","img/sueter7-14.webp","img/sueter7-15.webp","img/sueter7-16.webp","img/sueter7-17.webp","img/sueter7-18.webp","img/sueter7-19.webp","img/sueter7-20.webp","img/sueter7-21.webp","img/sueter7-22.webp","img/sueter7-23.webp","img/sueter7-24.webp","img/sueter7-25.webp","img/sueter7-26.webp","img/sueter7-27.webp"],
    desc:"Proyecto final de Diseño Gráfico: identidad visual completa para Sueter 7, banda de Guernica. Bajo el concepto \"Lo íntimo se vuelve colectivo\", el manual abarca logo y versiones, paleta, tipografía, recursos gráficos, fotografía e ilustración, la web del disco, catálogo de merch, posteos e historias, campaña del disco, afiches de vía pública y experiencias de realidad aumentada. Trabajo en equipo con Martín Knoll, Sofía Romero y Sofía Reinoso."},
 
-  {id:"open25", title:"Open 25", cat:"Branding & UI", grupo:"Branding", tools:["Figma","Illustrator"],
-   images:["img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
+  {id:"open25", cover:"img/open25-mockup.webp", title:"Open 25", cat:"Branding & UI", grupo:"Branding", tools:["Figma","Illustrator"],
+   images:["img/open25-mockup.webp","img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
    desc:"Sistema de diseño completo para Open 25: tipografías, paleta cromática, componentes y guía de estilo que unifican toda la identidad visual de la marca."},
 
   {id:"vorka", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
@@ -70,8 +70,8 @@ const PROJECTS = [
    images:["img/lumina-1.webp","img/lumina-2.webp"],
    desc:"Identidad visual y packaging para Lúmina, marca de productos premium. Diseño minimalista con dorados y texturas que transmiten lujo y sofisticación."},
 
-  {id:"damePizza", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Figma"],
-   images:["img/dame-pizza-1.webp","img/dame-pizza-2.webp","img/dame-pizza-3.webp","img/dame-pizza-4.webp"],
+  {id:"damePizza", cover:"img/dame-pizza-mockup.webp", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Figma"],
+   images:["img/dame-pizza-mockup.webp","img/dame-pizza-1.webp","img/dame-pizza-2.webp","img/dame-pizza-3.webp","img/dame-pizza-4.webp"],
    desc:"Identidad completa para Dame Pizza: logotipo, packaging de cajas, papelería y piezas digitales. Estética callejera y vibrante para una marca joven."},
 
   {id:"narom", title:"Narom", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator"],
@@ -95,20 +95,20 @@ const PROJECTS = [
    images:["img/cruda-1.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
    desc:"Identidad visual completa para Cruda, una cafetería de especialidad. Incluye diseño de logotipo, paleta cromática en tonos crudos y tierra, packaging, stickers, merchandising y menú impreso."},
 
-  {id:"sofiacampos", featured:4, cover:"img/sofia-campos-3.webp", title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+  {id:"sofiacampos", cover:"img/sofia-campos-cover.webp", featured:4, title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
    images:["img/sofia-campos-1.webp","img/sofia-campos-2.webp","img/sofia-campos-3.webp","img/sofia-campos-4.webp","img/sofia-campos-5.webp","img/sofia-campos-6.webp","img/sofia-campos-7.webp"],
    desc:"Identidad visual completa para Sofía Campos, cantautora argentina. Incluye elementos gráficos, paleta, merch oficial, recursos para redes, afiches de tour y página web."},
 
-  {id:"infografia", tipo:"academico", title:"Infografía — Flo-Jo", cat:"Infografía", grupo:"Otros", tools:["Illustrator","Photoshop"],
-   images:["img/infografia-flo-jo.webp"],
+  {id:"infografia", cover:"img/infografia-mockup.webp", tipo:"academico", title:"Infografía — Flo-Jo", cat:"Infografía", grupo:"Otros", tools:["Illustrator","Photoshop"],
+   images:["img/infografia-mockup.webp","img/infografia-flo-jo.webp"],
    desc:"Infografía sobre Florence Griffith-Joyner, la mujer más rápida de la historia. Datos biográficos, récords mundiales y análisis de su técnica atlética."},
 
-  {id:"otHayim", tipo:"voluntario", title:"Ot Hayim — אות חיים", cat:"Diseño social & editorial", grupo:"Otros", tools:["Illustrator","Photoshop"],
-   images:["img/ot-hayim.webp"],
+  {id:"otHayim", cover:"img/ot-hayim-mockup.webp", tipo:"voluntario", title:"Ot Hayim — אות חיים", cat:"Diseño social & editorial", grupo:"Otros", tools:["Illustrator","Photoshop"],
+   images:["img/ot-hayim-mockup.webp","img/ot-hayim.webp"],
    desc:"Proyecto conmemorativo donde diseñadores voluntarios colaboran con familias en duelo para crear tipografías digitales basadas en la letra real de sus seres queridos perdidos el 7 de octubre. Una Huella Digital."},
 
-  {id:"revista", tipo:"academico", title:"Revista — National Geographic Viajes", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
-   cover:"img/revista-1.webp", flip:["img/revista-p01.webp","img/revista-p02.webp","img/revista-p03.webp","img/revista-p04.webp","img/revista-p05.webp","img/revista-p06.webp","img/revista-p07.webp","img/revista-p08.webp","img/revista-p09.webp","img/revista-p10.webp","img/revista-p11.webp","img/revista-p12.webp","img/revista-p13.webp","img/revista-p14.webp","img/revista-p15.webp","img/revista-p16.webp"], images:["img/revista-1.webp","img/revista-2.webp","img/revista-3.webp","img/revista-4.webp","img/revista-5.webp","img/revista-6.webp","img/revista-7.webp","img/revista-8.webp","img/revista-9.webp"],
+  {id:"revista", cover:"img/revista-mockup.webp", tipo:"academico", title:"Revista — National Geographic Viajes", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
+   flip:["img/revista-p01.webp","img/revista-p02.webp","img/revista-p03.webp","img/revista-p04.webp","img/revista-p05.webp","img/revista-p06.webp","img/revista-p07.webp","img/revista-p08.webp","img/revista-p09.webp","img/revista-p10.webp","img/revista-p11.webp","img/revista-p12.webp","img/revista-p13.webp","img/revista-p14.webp","img/revista-p15.webp","img/revista-p16.webp"], images:["img/revista-1.webp","img/revista-2.webp","img/revista-3.webp","img/revista-4.webp","img/revista-5.webp","img/revista-6.webp","img/revista-7.webp","img/revista-8.webp","img/revista-9.webp"],
    desc:"Diseño editorial completo de una edición especial de National Geographic Viajes sobre Israel. Portada, índice, artículos interiores y contratapa con tipografía, fotografía y layout editorial."},
 
   {id:"studioSweatersCatalog", tipo:"cliente", inFolder:true, title:"Studio Sweaters — Catálogo", cat:"Diseño editorial", grupo:"Editorial", tools:["Illustrator","Photoshop"],
@@ -147,8 +147,8 @@ const PROJECTS = [
    stories:["img/orc-historia-01.webp","img/orc-historia-02.webp","img/orc-historia-03.webp","img/orc-historia-04.webp","img/orc-historia-05.webp","img/orc-historia-06.webp","img/orc-historia-07.webp","img/orc-historia-08.webp","img/orc-historia-09.webp","img/orc-historia-10.webp","img/orc-historia-11.webp"],
    desc:"Identidad visual y comunicación en Instagram para Or Cortinas, emprendimiento de cortinas a medida. \"Or\" significa luz en hebreo: la marca gira en torno a cómo la luz entra en cada ambiente. Incluye manual de marca, plan de contenido, feed, carruseles, reels e historias destacadas."},
 
-  {id:"orCortinas3D", tipo:"cliente", title:"Or Cortinas — Modelado 3D", cat:"Modelado 3D · Blender", grupo:"3D", tools:["Blender"],
-   cover:"img/3d-luz-costados.webp", images:[],
+  {id:"orCortinas3D", cover:"img/3d-reels-mockup.webp", tipo:"cliente", title:"Or Cortinas — Modelado 3D", cat:"Modelado 3D · Blender", grupo:"3D", tools:["Blender"],
+   images:["img/3d-reels-mockup.webp",],
    videos:["video/3d-luz-costados.mp4","video/3d-lavar-lino.mp4","video/3d-3-medidas.mp4"],
    desc:"Reels animados en Blender para el Instagram de Or Cortinas: ambientes, ventanas, cortinas y un lavarropas modelados en 3D para explicar de forma simple por qué entra luz por los costados de un blackout, cómo lavar una cortina de lino sin que encoja y las 3 medidas que hay que saber antes de encargar una cortina. Formato vertical 9:16."},
 

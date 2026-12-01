@@ -264,10 +264,9 @@ function renderProjects() {
   const g = $("#filters .on").dataset.g;
   const order = p => (p.featured ? p.featured : 100) * 100 + AREA_ORDER.indexOf((p.areas || [])[0]);
   if (!g) {
-    const top = DESTACADOS.map(byId).filter(Boolean);
-    const rest = VISIBLE.filter(p => !DESTACADOS.includes(p.id)).sort((x, y) => order(x) - order(y));
-    el.innerHTML = `<div class="pshow">${top.map((p, i) => card(p).replace('class="card rv"', `class="card rv big${i === 0 ? " wide" : ""}"`)).join("")}</div>
-      <h2 class="more-title mono">${t.moreProjects}</h2><div class="grid">${rest.map(card).join("")}</div>`;
+    const rank = p => { const d = DESTACADOS.indexOf(p.id); return d >= 0 ? d : 50 + order(p) / 1000; };
+    const list = [...VISIBLE].sort((x, y) => rank(x) - rank(y));
+    el.innerHTML = `<div class="grid">${list.map(card).join("")}</div>`;
   } else {
     const list = VISIBLE.filter(p => (p.areas || []).includes(g)).sort((x, y) => order(x) - order(y));
     el.innerHTML = list.length ? `<p class="mono count">${list.length} ${list.length === 1 ? t.countOne : t.countLabel} · ${AREAS[lang][g]}</p><div class="grid">${list.map(card).join("")}</div>` : `<p class="empty">${t.empty}</p>`;
