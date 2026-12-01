@@ -14,6 +14,7 @@ const EMAIL = "sofiansuton@gmail.com";
 // Formulario: creá un formulario gratis en https://formspree.io y pegá acá el ID (ej: "xyzabcd").
 // Si queda vacío, el formulario abre WhatsApp con el mensaje armado.
 const FORMSPREE_ID = "";
+const WEB3FORMS_KEY = ""; // clave de web3forms.com: con esto el formulario manda los mensajes a tu mail
 
 // CV para descargar (PDF dentro de la carpeta pdf/). Si queda vacío, el botón no aparece.
 const CV = { es: "", en: "", he: "" };
@@ -24,8 +25,8 @@ const CV = { es: "", en: "", he: "" };
    pdf: opcional, se abre en un visor
    link: opcional, botón "Ir a la página"                       */
 const PROJECTS = [
-  {id:"safa", tipo:"personal", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
-   cover:"img/safa-logo.webp", images:["img/safa-logo.webp"],
+  {id:"safa", cover:"img/safa-mockup.webp", tipo:"personal", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
+   images:["img/safa-mockup.webp","img/safa-logo.webp"],
    desc:"Diseño UX/UI de una aplicación móvil para aprender hebreo. Interfaz en hebreo con navegación RTL, flujos de onboarding y ejercicios interactivos."},
 
   {id:"cocaCola", inFolder:true, tipo:"academico", title:"Coca-Cola", cat:"Publicidad", grupo:"Publicidad", tools:["Photoshop","Illustrator"],
@@ -78,8 +79,8 @@ const PROJECTS = [
    images:["img/narom-1.webp","img/narom-2.webp","img/narom-3.webp","img/narom-4.webp","img/narom-5.webp","img/narom-6.webp","img/narom-7.webp","img/narom-8.webp","img/narom-9.webp","img/narom-10.webp","img/narom-11.webp","img/narom-12.webp","img/narom-13.webp","img/narom-14.webp"],
    desc:"Diseño de identidad y packaging para Narom. Etiquetas, paleta de colores y manual de marca que comunican frescura y naturalidad."},
 
-  {id:"cafeteria", title:"Cafetería", cat:"UI Design & Branding", grupo:"Branding", tools:["Figma"],
-   images:["img/cafeteria-design-system.webp"], pdf:"pdf/cafeteria-pantallas.pdf",
+  {id:"cafeteria", cover:"img/cafeteria-mockup.webp", title:"Cafetería", cat:"UI Design & Branding", grupo:"Branding", tools:["Figma"],
+   images:["img/cafeteria-mockup.webp","img/cafeteria-design-system.webp"], pdf:"pdf/cafeteria-pantallas.pdf",
    desc:"Sistema de diseño y prototipo de interfaz para una cafetería: menú digital, flujos de pedido y componentes UI cohesivos con la identidad visual del local."},
 
   {id:"mindy", title:"Mindy", cat:"Branding & Presentación", grupo:"Branding", tools:["Illustrator","Photoshop"],
@@ -90,7 +91,7 @@ const PROJECTS = [
    images:["img/barracas-1.webp","img/barracas-2.webp","img/barracas-3.webp","img/barracas-4.webp","img/barracas-5.webp","img/barracas-6.webp"], pdf:"pdf/barracas-manual-de-marca.pdf",
    desc:"Identidad visual completa para el barrio de Barracas. Incluye diseño de logotipo con la letra \"B\" modular y colorida, manual de marca, afiches para eventos de diseño urbano y línea de merchandising aplicada."},
 
-  {id:"cruda", title:"Cruda", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+  {id:"cruda", cover:"img/cruda-4.webp", title:"Cruda", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
    images:["img/cruda-1.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
    desc:"Identidad visual completa para Cruda, una cafetería de especialidad. Incluye diseño de logotipo, paleta cromática en tonos crudos y tierra, packaging, stickers, merchandising y menú impreso."},
 

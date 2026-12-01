@@ -38,6 +38,10 @@ function md(text) {
 const has = a => Array.isArray(a) && a.length > 0;
 const byId = id => PROJECTS.find(x => x.id === id);
 const L = (p, k) => (TR[p.id] && TR[p.id][lang] && TR[p.id][lang][k]) || p[k];
+const LI = () => ({ es: 0, en: 1, he: 2 })[lang] || 0;
+const catOf = p => (p.areas && p.areas.length) ? AREA_ORDER.filter(a => p.areas.includes(a)).map(a => AREAS[lang][a]).join(" · ") : L(p, "cat");
+const hiceOf = p => p.hice ? p.hice[LI()] : "";
+const notaOf = p => p.nota ? `<p class="mnota">${p.nota[LI()]}</p>` : "";
 const tipoTag = p => p.tipo ? `<span class="tipo t-${p.tipo}">${TIPOS[lang][p.tipo]}</span>` : "";
 const folderOf = id => PROJECTS.find(f => has(f.folder) && f.folder.includes(id));
 const cvFile = () => (typeof CV !== "undefined" && (CV[lang] || CV.es)) || "";
@@ -64,9 +68,9 @@ const card = p => {
   return `<article class="card rv" data-id="${p.id}" tabindex="0">
     <div class="thumb">
       ${has(p.folder) ? `<div class="collage">${p.folder.slice(0, 4).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
-      ${tipoTag(p)}<span class="tag">${tag}</span>
+      ${p.tipo === "cliente" ? tipoTag(p) : ""}<span class="tag">${tag}</span>
     </div>
-    <div class="cmeta"><p class="mono">${esc(L(p, "cat"))}</p></div><h3>${esc(L(p, "title"))}</h3></article>`;
+    <div class="cmeta"><p class="mono">${esc(catOf(p))}</p>${p.year ? `<span class="mono cyear">${p.year}</span>` : ""}</div><h3>${esc(L(p, "title"))}</h3>${hiceOf(p) ? `<p class="chice">${esc(hiceOf(p))}</p>` : ""}</article>`;
 };
 
 const secHead = (label, title, accent, right = "", br = false) =>
@@ -79,6 +83,7 @@ function contactBlock() {
     <h2 class="display rv">${t.title}<br><span class="wine">${t.titleAccent}</span></h2>
     <p class="lead">${t.subtitle}</p>
     <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.cta1}</a><button type="button" class="btn btn-ghost" data-goform>${t.cta2}</button></div>
+    <div class="cf-ok cf-fail" id="cffail" hidden><h3>${t.failTitle}</h3><p>${t.failSub}</p><div class="ctas" style="justify-content:center"><a class="btn btn-primary" data-fwa target="_blank" rel="noopener">${ICON.wa} WhatsApp</a><button type="button" class="btn btn-ghost" data-fmail>✉️ Email</button></div><button type="button" class="linkbtn" data-fback>${t.failBack}</button></div>
     <div class="cf-ok" id="cfok" hidden><h3>${t.thanks}</h3><p>${t.thanksSub}</p><button type="button" class="btn btn-ghost btn-sm" data-another>${t.another}</button></div>
     <form class="cf" id="cform">
       <label class="f"><span class="mono">${t.name}</span><input name="nombre" placeholder="${t.namePh}" required></label>
@@ -155,13 +160,13 @@ const PAGES = {
 
   proyectos() {
     const t = T().projects;
-    const groups = GROUPS.filter(g => VISIBLE.some(p => p.grupo === g));
+    const groups = AREA_ORDER.filter(a => VISIBLE.some(p => (p.areas || []).includes(a)));
     return `
-    <header class="page-head"><div class="wrap">
+    <header class="page-head compact"><div class="wrap">
       <span class="mono">${t.label}</span><h1 class="display">${t.title}</h1><p>${t.subtitle}</p>
     </div></header>
     <section style="padding-top:20px"><div class="wrap">
-      <div class="filters" id="filters"><button class="on" data-g="">${t.all}</button>${groups.map(g => `<button data-g="${g}">${t.groups[g]}</button>`).join("")}</div>
+      <div class="filters" id="filters"><button class="on" data-g="">${t.all}</button>${groups.map(g => `<button data-g="${g}">${AREAS[lang][g]}</button>`).join("")}</div>
       <div id="plist"></div>
     </div></section>
     <section class="alt"><div class="wrap">
@@ -257,9 +262,16 @@ function renderProjects() {
   const el = $("#plist"); if (!el) return;
   const t = T().projects;
   const g = $("#filters .on").dataset.g;
-  const order = p => (p.featured ? p.featured : 100) * 100 + GROUPS.indexOf(p.grupo);
-  const list = VISIBLE.filter(p => !g || p.grupo === g).sort((x, y) => order(x) - order(y));
-  el.innerHTML = list.length ? `<p class="mono count">${list.length} ${t.countLabel}</p><div class="grid">${list.map(card).join("")}</div>` : `<p class="empty">${t.empty}</p>`;
+  const order = p => (p.featured ? p.featured : 100) * 100 + AREA_ORDER.indexOf((p.areas || [])[0]);
+  if (!g) {
+    const top = DESTACADOS.map(byId).filter(Boolean);
+    const rest = VISIBLE.filter(p => !DESTACADOS.includes(p.id)).sort((x, y) => order(x) - order(y));
+    el.innerHTML = `<div class="pshow">${top.map((p, i) => card(p).replace('class="card rv"', `class="card rv big${i === 0 ? " wide" : ""}"`)).join("")}</div>
+      <h2 class="more-title mono">${t.moreProjects}</h2><div class="grid">${rest.map(card).join("")}</div>`;
+  } else {
+    const list = VISIBLE.filter(p => (p.areas || []).includes(g)).sort((x, y) => order(x) - order(y));
+    el.innerHTML = list.length ? `<p class="mono count">${list.length} ${list.length === 1 ? t.countOne : t.countLabel} · ${AREAS[lang][g]}</p><div class="grid">${list.map(card).join("")}</div>` : `<p class="empty">${t.empty}</p>`;
+  }
   observe();
 }
 
@@ -329,10 +341,11 @@ function drawProject() {
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
     ${cur.parent ? `<button class="mback" data-back>‹ ${esc(L(byId(cur.parent.list[cur.parent.i]), "title"))}</button>` : ""}
     <div class="minfo mtop${cur.parent ? " has-back" : ""}">
-      <div class="mhead"><span class="mono wine">${esc(L(p, "cat"))}</span>${tipoTag(p)}</div>
+      <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
       <h3 id="mtitle">${esc(L(p, "title"))}</h3>
       ${p.tools.length ? `<div class="tools">${p.tools.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
       <p>${esc(L(p, "desc"))}</p>
+      ${notaOf(p)}
       ${caseHtml(p)}
     </div>
     ${showcase ? `<div class="showcase">
@@ -369,8 +382,8 @@ function drawFolder(f) {
   const t = T().projects;
   $("#mbox").className = "mbox";
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
-    <div class="minfo folder-head"><div class="mhead"><span class="mono wine">${esc(L(f, "cat"))}</span>${tipoTag(f)}</div><h3 id="mtitle">${esc(L(f, "title"))}</h3><p>${esc(L(f, "desc"))}</p></div>
-    <div class="folder-grid">${f.folder.map((id, k) => { const c = byId(id); return `<button class="fitem" data-child="${k}"><span class="thumb"><img src="${thumb(coverOf(c))}" alt=""></span><span class="mono wine">${esc(L(c, "cat"))}</span><b>${esc(L(c, "title"))}</b></button>`; }).join("")}</div>
+    <div class="minfo folder-head"><div class="mhead"><span class="mono wine">${esc(catOf(f))}</span>${tipoTag(f)}</div><h3 id="mtitle">${esc(L(f, "title"))}</h3><p>${esc(L(f, "desc"))}</p>${notaOf(f)}</div>
+    <div class="folder-grid">${f.folder.map((id, k) => { const c = byId(id); return `<button class="fitem" data-child="${k}"><span class="thumb"><img src="${thumb(coverOf(c))}" alt=""></span><span class="mono wine">${esc(catOf(c))}</span><b>${esc(L(c, "title"))}</b></button>`; }).join("")}</div>
     ${cur.list.length > 1 ? `<div class="mfoot"><button data-proj="-1">‹ ${t.prev}</button><span>${cur.i + 1} / ${cur.list.length}</span><button data-proj="1">${t.next} ›</button></div>` : ""}`;
 }
 function runStory(p) { clearTimeout(storyTimer); storyTimer = setTimeout(() => moveStory(p, 1), 5000); }
@@ -385,7 +398,7 @@ function openPdf(id) {
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
     <iframe class="pdfframe" src="${src(p.pdf)}#toolbar=1&navpanes=0" title="${esc(L(p, "title"))}"></iframe>
     <div class="minfo" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-      <div><span class="mono wine">${esc(L(p, "cat"))}</span><h3>${esc(L(p, "title"))}</h3></div>
+      <div><span class="mono wine">${esc(catOf(p))}</span><h3>${esc(L(p, "title"))}</h3></div>
       <a class="btn btn-primary btn-sm" href="${src(p.pdf)}" target="_blank" rel="noopener">${t.openPdf} ↗</a></div>`;
   modal.classList.add("open"); document.body.style.overflow = "hidden";
 }
@@ -455,6 +468,15 @@ function route() {
   fitTitles();
 }
 
+/* Abrir el mail: Gmail en la compu (muchos no tienen app de correo), app de mail en el celu. Siempre copia la dirección. */
+function openMail(subject, body) {
+  try { navigator.clipboard.writeText(EMAIL); } catch (e) {}
+  toast(T().contact.mailCopied + " " + EMAIL);
+  const q = `su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (matchMedia("(pointer: fine)").matches) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&${q}`, "_blank", "noopener");
+  else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /* Títulos gigantes: si no entran en el ancho, se achican hasta entrar */
 function fitTitles() {
   $$(".display").forEach(el => {
@@ -483,23 +505,38 @@ function bindPage() {
     e.preventDefault(); const d = new FormData(f), t = T().contact;
     const b = f.querySelector("button[type=submit]"), label = b.innerHTML;
     b.disabled = true; b.textContent = t.sending;
-    const url = (typeof FORMSPREE_ID !== "undefined" && FORMSPREE_ID) ? "https://formspree.io/f/" + FORMSPREE_ID : "https://formsubmit.co/ajax/" + EMAIL;
-    d.append("_subject", "Nuevo mensaje desde el portfolio — " + d.get("nombre"));
-    d.append("_template", "table"); d.append("_captcha", "false");
-    fetch(url, { method: "POST", body: d, headers: { Accept: "application/json" } })
+    const subject = "Nuevo mensaje desde el portfolio — " + d.get("nombre");
+    let url;
+    if (typeof WEB3FORMS_KEY !== "undefined" && WEB3FORMS_KEY) { url = "https://api.web3forms.com/submit"; d.append("access_key", WEB3FORMS_KEY); d.append("subject", subject); d.append("from_name", "Portfolio Sofía Suton"); }
+    else if (typeof FORMSPREE_ID !== "undefined" && FORMSPREE_ID) { url = "https://formspree.io/f/" + FORMSPREE_ID; d.append("_subject", subject); }
+    else { url = "https://formsubmit.co/ajax/" + EMAIL; d.append("_subject", subject); d.append("_template", "table"); d.append("_captcha", "false"); }
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
+    const msg = { nombre: d.get("nombre"), email: d.get("email"), mensaje: d.get("mensaje") };
+    fetch(url, { method: "POST", body: d, headers: { Accept: "application/json" }, signal: ctl.signal })
       .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || j.success === false || j.success === "false") throw 0; }))
       .then(() => { f.reset(); f.hidden = true; const ok = $("#cfok"); ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); })
-      .catch(() => toast(t.error))
-      .finally(() => { b.disabled = false; b.innerHTML = label; });
+      .catch(() => showFail(msg))
+      .finally(() => { clearTimeout(timer); b.disabled = false; b.innerHTML = label; });
   });
+  function showFail(m) {
+    const t = T().contact, fail = $("#cffail");
+    const text = `Hola Sofía! Soy ${m.nombre} (${m.email}).\n\n${m.mensaje}`;
+    fail.querySelector("[data-fwa]").href = `${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    fail.querySelector("[data-fmail]").onclick = () => openMail("Hola Sofía — " + m.nombre, text);
+    f.hidden = true; fail.hidden = false; fail.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  const fail = $("#cffail");
+  if (fail) fail.querySelector("[data-fback]").onclick = () => { fail.hidden = true; f.hidden = false; };
   const ok = $("#cfok");
   if (ok) ok.querySelector("[data-another]").onclick = () => { ok.hidden = true; f.hidden = false; f.querySelector("input").focus(); };
-  $$("[data-goform]").forEach(x => x.onclick = () => { const fm = $("#cform"); if (!fm) return; fm.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => fm.querySelector("input").focus({ preventScroll: true }), 450); });
+  $$("[data-goform]").forEach(x => x.onclick = () => openMail("Hola Sofía", ""));
   waDecorate();
   observe();
 }
 
 document.addEventListener("click", e => {
+  const ml = e.target.closest('a[href^="mailto:"]');
+  if (ml && matchMedia("(pointer: fine)").matches) { e.preventDefault(); const u = new URL(ml.href); return openMail(u.searchParams.get("subject") || "Hola Sofía", u.searchParams.get("body") || ""); }
   const c = e.target.closest(".card[data-id]"); if (c) return openProject(c.dataset.id);
   const p = e.target.closest("[data-post]"); if (p) location.hash = "#/blog/" + p.dataset.post;
   const s = e.target.closest("[data-scroll]"); if (s) { e.preventDefault(); $(s.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }
