@@ -67,7 +67,7 @@ const card = p => {
   const tag = has(p.folder) ? f.folder : has(p.flip) ? f.flip : has(p.videos) ? f.video : p.phone && has(p.phone.feed) ? f.feed : p.pdf ? f.pdf : p.link ? (p.grupo === "Apps" ? f.app : f.web) : f.gallery;
   return `<article class="card rv" data-id="${p.id}" tabindex="0">
     <div class="thumb">
-      ${has(p.folder) ? `<div class="collage">${p.folder.slice(0, 4).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
+      ${has(p.folder) ? `<div class="collage">${p.folder.slice(0, 4).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="${esc(L(byId(id), "title"))}">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
       ${p.tipo === "cliente" ? tipoTag(p) : ""}<span class="tag">${tag}</span>
     </div>
     <div class="cmeta"><p class="mono">${esc(catOf(p))}</p>${p.year ? `<span class="mono cyear">${p.year}</span>` : ""}</div><h3>${esc(L(p, "title"))}</h3>${hiceOf(p) ? `<p class="chice">${esc(hiceOf(p))}</p>` : ""}</article>`;
@@ -83,12 +83,12 @@ function contactBlock() {
     <h2 class="display rv">${t.title}<br><span class="wine">${t.titleAccent}</span></h2>
     <p class="lead">${t.subtitle}</p>
     <div class="ctas"><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.cta1}</a><button type="button" class="btn btn-ghost" data-goform>${t.cta2}</button></div>
-    <div class="cf-ok cf-fail" id="cffail" hidden><h3>${t.failTitle}</h3><p>${t.failSub}</p><div class="ctas" style="justify-content:center"><a class="btn btn-primary" data-fwa target="_blank" rel="noopener">${ICON.wa} WhatsApp</a><button type="button" class="btn btn-ghost" data-fmail>✉️ Email</button></div><button type="button" class="linkbtn" data-fback>${t.failBack}</button></div>
+    <div class="cf-ok cf-fail" id="cffail" hidden><h3>${t.failTitle}</h3><p>${t.failSub}</p><div class="ctas" style="justify-content:center"><a class="btn btn-primary" data-fwa href="${WHATSAPP}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a><button type="button" class="btn btn-ghost" data-fmail>✉️ Email</button></div><button type="button" class="linkbtn" data-fback>${t.failBack}</button></div>
     <div class="cf-ok" id="cfok" hidden><h3>${t.thanks}</h3><p>${t.thanksSub}</p><button type="button" class="btn btn-ghost btn-sm" data-another>${t.another}</button></div>
     <form class="cf" id="cform">
-      <label class="f"><span class="mono">${t.name}</span><input name="nombre" placeholder="${t.namePh}" required></label>
-      <label class="f"><span class="mono">${t.email}</span><input name="email" type="email" placeholder="tu@email.com" required></label>
-      <label class="f full"><span class="mono">${t.msg}</span><textarea name="mensaje" placeholder="${t.msgPh}" required></textarea></label>
+      <div class="f"><label class="mono" for="cf-name">${t.name}</label><input id="cf-name" name="nombre" autocomplete="name" placeholder="${t.namePh}" required></div>
+      <div class="f"><label class="mono" for="cf-email">${t.email}</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required></div>
+      <div class="f full"><label class="mono" for="cf-msg">${t.msg}</label><textarea id="cf-msg" name="mensaje" placeholder="${t.msgPh}" required></textarea></div>
       <button class="btn btn-primary" type="submit">➤ ${t.send}</button>
     </form>
     <div class="divider mono">${t.or}</div>
@@ -138,7 +138,7 @@ const PAGES = {
           <div class="box"><span class="mono">${a.languages}</span>
             ${a.langList.map(([n, l, lab]) => `<div class="lang-row"><span><b>${n}</b><br><small class="mono">${lab}</small></span><span class="dots">${[1,2,3,4,5].map(i => `<i class="${i <= l ? "on" : ""}"></i>`).join("")}</span></div>`).join("")}
           </div>
-          <div class="box"><span class="mono">${a.toolsLabel}</span><div class="chips">${["🖼️ Photoshop","✏️ Illustrator","🎨 Figma","🎬 After Effects","🖌️ Canva","📐 InDesign","🎞️ Premiere Pro"].map(x => `<span class="chip">${x}</span>`).join("")}</div></div>
+          <div class="box"><span class="mono">${a.toolsLabel}</span><div class="chips">${["Photoshop","Illustrator","Figma","After Effects","Canva","InDesign","Premiere Pro","Blender"].map(x => `<span class="chip">${x}</span>`).join("")}</div></div>
         </div>
       </div>
       <div style="margin-top:4rem" class="rv"><span class="mono">${cr.label}</span><h3 class="display" style="font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:.6rem">${cr.title}</h3></div>
@@ -171,7 +171,7 @@ const PAGES = {
     </div></section>
     <section class="alt"><div class="wrap">
       ${secHead(t.websLabel, t.websTitle.split(" ").slice(0, -1).join(" "), t.websTitle.split(" ").slice(-1)[0], `<p>${t.websSub}</p>`)}
-      <div class="webs">${WEBS.map(([n, u]) => `<a class="rv" href="${u}" target="_blank" rel="noopener"><span class="gl">${ICON.globe}</span><span><b>${n}</b><small>${u.replace(/https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</small></span><span class="arr">↗</span></a>`).join("")}</div>
+      <div class="webgrid">${WEBS.map(([n, u, img]) => `<a class="webcard rv" href="${u}" target="_blank" rel="noopener"><span class="wthumb"><img loading="lazy" src="img/webs/${img}.webp" alt="${esc(n)} — sitio web en una pantalla de escritorio"></span><span class="wmeta"><span><b>${n}</b><small>${u.replace(/https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</small></span><span class="arr">↗</span></span></a>`).join("")}</div>
     </div></section>
     ${contactBlock()}`;
   },
@@ -209,17 +209,15 @@ const PAGES = {
 
   blog() {
     const b = T().blog;
-    const feat = POSTS.filter(p => p.featured);
-    const tags = [...new Set(POSTS.flatMap(p => p.tags))];
+    const cats = Object.keys(BLOG_CATS.es).filter(c => POSTS.some(p => p.cat === c));
     return `
     <header class="page-head"><div class="wrap">
       <span class="mono">${b.label}</span><h1 class="display">${b.title1}<br><span class="wine">${b.title2}</span></h1><p>${b.subtitle}</p>
     </div></header>
     <section style="padding-top:20px"><div class="wrap">
-      <span class="mono">${b.featured}</span>
-      <div class="feat-posts" style="margin-top:1rem">${feat.slice(0, 2).map(p => postCard(p, true)).join("")}</div>
       <div class="toolbar"><label class="search"><input id="bq" placeholder="${b.search}" aria-label="${b.search}"></label></div>
-      <div class="filters" id="btags"><button class="on" data-t="">${b.all}</button>${tags.map(x => `<button data-t="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <div class="filters" id="btags"><button class="on" data-t="">${b.all}</button>${cats.map(c => `<button data-t="${c}">${BLOG_CATS[lang][c]}</button>`).join("")}</div>
+      <div id="bfeat"></div>
       <p class="mono" id="bcount" style="margin:1rem 0"></p>
       <div class="posts" id="blist"></div>
     </div></section>`;
@@ -231,8 +229,9 @@ const PAGES = {
     document.title = p.title[lang] + " — Sofía Suton";
     return `<article class="wrap article">
       <a href="#/blog" class="link-arrow">${b.back}</a>
-      <div class="tags" style="margin-top:2rem">${p.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <div class="tags" style="margin-top:2rem"><span>${BLOG_CATS[lang][p.cat]}</span></div>
       <h1 class="display">${esc(p.title[lang])}</h1>
+      ${p.cover ? `<img class="post-cover" src="${p.cover}" alt="${esc(p.title[lang])}">` : ""}
       <div class="meta" style="justify-content:flex-start;gap:1rem"><span>${p.date[lang]}</span><span>·</span><span>${p.readTime} ${b.readTime}</span></div>
       <div class="content">${md(p.content[lang])}</div>
       <div class="endcta" style="margin-top:3rem"><div><h3>${b.ctaTitle}</h3><p>${b.ctaBody}</p></div><a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${b.ctaBtn}</a></div>
@@ -252,7 +251,8 @@ const PAGES = {
 function postCard(p, big) {
   const b = T().blog;
   return `<article class="post rv ${big ? "big" : ""}" data-post="${p.id}" tabindex="0">
-    <div class="tags">${big ? `<span>${b.featured}</span>` : ""}${p.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    ${p.cover ? `<div class="pcover"><img loading="lazy" src="${p.cover}" alt="${esc(p.title[lang])}"></div>` : ""}
+    <div class="tags">${big ? `<span>${b.featured}</span>` : ""}<span>${BLOG_CATS[lang][p.cat]}</span></div>
     <h3>${esc(p.title[lang])}</h3><p>${esc(p.excerpt[lang])}</p>
     <div class="meta"><span>${p.date[lang]} · ${p.readTime} ${b.readTime}</span><span class="rd">${b.read} →</span></div></article>`;
 }
@@ -279,9 +279,11 @@ function renderPosts() {
   const b = T().blog;
   const q = ($("#bq").value || "").toLowerCase().trim();
   const tag = $("#btags .on").dataset.t;
-  const list = POSTS.filter(p => (!tag || p.tags.includes(tag)) &&
-    (!q || [p.title[lang], p.excerpt[lang], ...p.tags].join(" ").toLowerCase().includes(q)));
-  $("#bcount").textContent = list.length + " " + b.articles;
+  const plain = !tag && !q, feat = plain ? POSTS.filter(p => p.featured).slice(0, 2) : [];
+  $("#bfeat").innerHTML = feat.length ? `<span class="mono">${b.featured}</span><div class="feat-posts" style="margin:1rem 0 2.4rem">${feat.map(p => postCard(p, true)).join("")}</div>` : "";
+  const list = POSTS.filter(p => !feat.includes(p) && (!tag || p.cat === tag) &&
+    (!q || [p.title[lang], p.excerpt[lang], BLOG_CATS[lang][p.cat]].join(" ").toLowerCase().includes(q)));
+  $("#bcount").textContent = plain ? b.more || "" : list.length + " " + b.articles;
   el.innerHTML = list.length ? list.map(p => postCard(p)).join("") : `<p class="empty" style="grid-column:1/-1">${b.empty}</p>`;
   observe();
 }
@@ -328,7 +330,7 @@ function phoneProfile(p) {
     <div class="ig-name">${esc(ph.name)}</div>${ph.bio ? `<div class="ig-bio">${esc(ph.bio)}</div>` : ""}
     ${st.length ? `<div class="ig-hl">${st.slice(0, 5).map((x, k) => `<button data-story="${k}" aria-label="Historia ${k + 1}"><img src="${src(x)}" alt=""></button>`).join("")}</div>` : ""}
     <div class="ig-tabs"><span class="on">▦</span><span>▷</span><span>☺</span></div>
-    <div class="ig-grid">${ph.feed.map((x, k) => `<img src="${thumb(x)}" data-feed="${k}" alt="">`).join("")}</div>
+    <div class="ig-grid">${ph.feed.map((x, k) => `<img src="${thumb(x)}" data-feed="${k}" alt="${esc(ph.name)} — post ${k + 1}">`).join("")}</div>
   </div></div>`;
 }
 function phoneStories(p) {
@@ -360,7 +362,7 @@ function drawProject() {
       <img src="${src(p.images[cur.img])}" alt="${esc(L(p, "title"))} — ${cur.img + 1}">
       ${n > 1 ? `<button class="nav p" data-img="-1" aria-label="Anterior">‹</button><button class="nav n" data-img="1" aria-label="Siguiente">›</button><span class="count">${cur.img + 1} / ${n}</span>` : ""}
     </div>
-    ${n > 1 ? `<div class="thumbs">${p.images.map((im, k) => `<img src="${thumb(im)}" data-k="${k}" class="${k === cur.img ? "on" : ""}" alt="">`).join("")}</div>` : ""}` : ""}
+    ${n > 1 ? `<div class="thumbs">${p.images.map((im, k) => `<img src="${thumb(im)}" data-k="${k}" class="${k === cur.img ? "on" : ""}" alt="${esc(L(p, "title"))} — ${k + 1}">`).join("")}</div>` : ""}` : ""}
     <div class="minfo mtop mdesc">
       <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
       <h3 id="mtitle">${esc(L(p, "title"))}</h3>
@@ -391,7 +393,7 @@ function drawFolder(f) {
   $("#mbox").className = "mbox";
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
     <div class="minfo folder-head"><div class="mhead"><span class="mono wine">${esc(catOf(f))}</span>${tipoTag(f)}</div><h3 id="mtitle">${esc(L(f, "title"))}</h3><p>${esc(L(f, "desc"))}</p>${notaOf(f)}</div>
-    <div class="folder-grid">${f.folder.map((id, k) => { const c = byId(id); return `<button class="fitem" data-child="${k}"><span class="thumb"><img src="${thumb(coverOf(c))}" alt=""></span><span class="mono wine">${esc(catOf(c))}</span><b>${esc(L(c, "title"))}</b></button>`; }).join("")}</div>
+    <div class="folder-grid">${f.folder.map((id, k) => { const c = byId(id); return `<button class="fitem" data-child="${k}"><span class="thumb"><img src="${thumb(coverOf(c))}" alt="${esc(L(c, "title"))}"></span><span class="mono wine">${esc(catOf(c))}</span><b>${esc(L(c, "title"))}</b></button>`; }).join("")}</div>
     ${cur.list.length > 1 ? `<div class="mfoot"><button data-proj="-1">‹ ${t.prev}</button><span>${cur.i + 1} / ${cur.list.length}</span><button data-proj="1">${t.next} ›</button></div>` : ""}`;
 }
 function runStory(p) { clearTimeout(storyTimer); storyTimer = setTimeout(() => moveStory(p, 1), 5000); }
@@ -474,6 +476,7 @@ function route() {
   window.scrollTo(0, 0);
   bindPage();
   fitTitles();
+  rtlArrows();
 }
 
 /* Abrir el mail: Gmail en la compu (muchos no tienen app de correo), app de mail en el celu. Siempre copia la dirección. */
@@ -483,6 +486,13 @@ function openMail(subject, body) {
   const q = `su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   if (matchMedia("(pointer: fine)").matches) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&${q}`, "_blank", "noopener");
   else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/* En hebreo las flechas apuntan al otro lado */
+function rtlArrows(root = document.body) {
+  if (lang !== "he") return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) if (/[→←]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/[→←]/g, c => c === "→" ? "←" : "→");
 }
 
 /* Títulos gigantes: si no entran en el ancho, se achican hasta entrar */

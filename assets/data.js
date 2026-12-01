@@ -171,13 +171,13 @@ const PROJECTS = [
    desc:"Carruseles educativos para Instagram sobre tendencias, herramientas y elementos gráficos del diseño contemporáneo."},
 ];
 
-const WEBS = [
-  ["Merlon FL","https://merlonfl.com/"],["Farm Flow FL","https://farmflowfl.com/"],["SEO MKT LLC","https://seomktllc.com/"],
-  ["Nomi Shipping","https://www.nomishipping.com/"],["South Star Metal","https://southstarmetalllc.com/"],["Apnat Foods","https://apnatfoodsllc.com/"],
-  ["GAP Digital IT","https://www.gapdigitalit.com/"],["Five Digital FL","https://www.fivedigitalfl.com/"],["Cargo Agro FL","https://www.cargoagrofl.com/"],
-  ["Jota Tex FL","https://www.jotatexfl.com/"],["Balbrick FL","https://www.balbrickfl.com/"],["Nomi Grano","https://www.nomigrano.com/"],
-  ["Ali Estate LLC","https://www.aliestatellc.com/"],["Roland Estate","http://rolandestate.com/"],["RSC World Logistics","https://rscworldlogistics.com/"]
+const WEBS = [ // [nombre, link, captura en img/webs/]
+  ["Merlon FL","https://merlonfl.com/","merlon"],["South Star Metal","https://southstarmetalllc.com/","southstar"],["Apnat Foods","https://apnatfoodsllc.com/","apnat"],
+  ["GAP Digital IT","https://www.gapdigitalit.com/","gap"],["Five Digital FL","https://www.fivedigitalfl.com/","five"],["Cargo Agro FL","https://www.cargoagrofl.com/","cargo"],
+  ["Jota Tex FL","https://www.jotatexfl.com/","jota"],["Balbrick FL","https://www.balbrickfl.com/","balbrick"],["Nomi Grano","https://www.nomigrano.com/","nomigrano"],
+  ["Ali Estate LLC","https://www.aliestatellc.com/","aliestate"],["Roland Estate","https://rolandestate.com/","roland"],["RSC World Logistics","https://rscworldlogistics.com/","rsc"]
 ];
+// Sin conexión al 1/12/2026 (no se muestran): Farm Flow FL (farmflowfl.com, error de certificado), SEO MKT LLC (seomktllc.com), Nomi Shipping (nomishipping.com)
 
 const TOOLS = ["Photoshop","Illustrator","Figma","Canva","CapCut","After Effects","Premiere Pro","InDesign","Lightroom","Blender"];
 const DISCIPLINES = ["UX Research","UI Design","Branding","Visual Identity","Motion Graphics","Editorial Design","Advertising","Social Media"];

@@ -4,7 +4,7 @@
    párrafos separados por una línea en blanco.
    ========================================================= */
 const POSTS = [
-{id:9, featured:true, tags:["Diseño","Reflexión","Comunicación Visual"], readTime:"5 min",
+{id:9, cat:"reflexion", cover:"img/blog/9.webp", featured:true, tags:["Diseño","Reflexión","Comunicación Visual"], readTime:"5 min",
  date:{es:"Junio 2026",en:"June 2026",he:"יוני 2026"},
  title:{es:"Lo que la guerra me enseñó sobre diseño",en:"What War Taught Me About Design",he:"מה שהמלחמה לימדה אותי על עיצוב"},
  excerpt:{es:"Vivir una guerra en Israel cambió por completo mi manera de entender esta profesión. En situaciones límite, la comunicación deja de ser un complemento y se convierte en una necesidad.",
@@ -56,7 +56,7 @@ Because after living through a situation like that, I confirmed something I cons
 
 כי לאחר שחיתי מצב כזה, אישרתי משהו שאני רואה כיסודי: עיצוב אינו עניין אסתטי בלבד. הוא, קודם כל, כלי לחיבור, ליידוע וללוות אנשים.`}},
 
-{id:1, featured:true, tags:["Design Systems","UI","Figma"], readTime:"7 min",
+{id:1, cat:"uxui", cover:"img/blog/1.webp", featured:true, tags:["Design Systems","UI","Figma"], readTime:"7 min",
  date:{es:"Mayo 2026",en:"May 2026",he:"מאי 2026"},
  title:{es:"Cómo estructurar un Design System escalable",en:"How to Structure a Scalable Design System",he:"כיצד לבנות Design System שניתן להרחבה"},
  excerpt:{es:"Un Design System no es solo una librería de componentes. Es un lenguaje compartido entre diseñadores y desarrolladores que reduce la fricción, acelera la producción y garantiza coherencia visual en cada touchpoint del producto.",
@@ -126,7 +126,7 @@ The ultimate goal is not to have the most complete Design System, but the most u
 
 המטרה הסופית היא לא להיות ה-Design System המלא ביותר, אלא השימושי ביותר.`}},
 
-{id:3, featured:true, tags:["Branding","Identidad Visual","Estrategia"], readTime:"9 min",
+{id:3, cat:"branding", cover:"img/blog/3.webp", featured:true, tags:["Branding","Identidad Visual","Estrategia"], readTime:"9 min",
  date:{es:"Marzo 2026",en:"March 2026",he:"מרץ 2026"},
  title:{es:"Branding para startups: identidad visual desde cero",en:"Branding for Startups: Visual Identity From Scratch",he:"מיתוג לסטארטאפים: זהות ויזואלית מאפס"},
  excerpt:{es:"Construir una identidad de marca sin presupuesto para un estudio de diseño completo es posible. El proceso estratégico para definir posicionamiento, personalidad y sistema visual desde la primera sesión.",
@@ -207,7 +207,7 @@ Document everything in a brand book.`,
 
 תעד הכל ב-brand book.`}},
 
-{id:6, tags:["UX","UI","Estrategia"], readTime:"5 min",
+{id:6, cat:"diseno", cover:"img/blog/6.webp", tags:["UX","UI","Estrategia"], readTime:"5 min",
  date:{es:"Mayo 2026",en:"May 2026",he:"מאי 2026"},
  title:{es:"Diseño inclusivo: la estética al servicio de la función",en:"Inclusive Design: Aesthetics in Service of Function",he:"עיצוב אינקלוסיבי: אסתטיקה בשירות הפונקציה"},
  excerpt:{es:"La accesibilidad no es un gesto ético; es una decisión de negocio. Una interfaz accesible amplía el mercado total direccionable y mejora el SEO. El diseño inclusivo es, simplemente, buen diseño.",
@@ -254,3 +254,9 @@ An accessible interface expands the total addressable market and improves SEO.
 **אזורי אינטראקציה:** עצב כפתורים וקישורים שקל להפעיל בכל המכשירים.`}},
 
 ];
+
+const BLOG_CATS = {
+  es: { diseno: "Diseño", branding: "Branding", uxui: "UX/UI", reflexion: "Reflexión" },
+  en: { diseno: "Design", branding: "Branding", uxui: "UX/UI", reflexion: "Reflection" },
+  he: { diseno: "עיצוב", branding: "מיתוג", uxui: "UX/UI", reflexion: "הרהורים" }
+};
