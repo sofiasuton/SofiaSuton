@@ -25,7 +25,7 @@ const CV = { es: "", en: "", he: "" };
    pdf: opcional, se abre en un visor
    link: opcional, botón "Ir a la página"                       */
 const PROJECTS = [
-  {id:"safa", cover:"img/safa-mockup.webp", tipo:"personal", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
+  {id:"safa", cover:"img/safa-mockup.webp", tipo:"cliente", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
    images:["img/safa-mockup.webp","img/safa-logo.webp"],
    desc:"Diseño UX/UI de una aplicación móvil para aprender hebreo. Interfaz en hebreo con navegación RTL, flujos de onboarding y ejercicios interactivos."},
 
@@ -53,7 +53,7 @@ const PROJECTS = [
    images:["img/greys-1.webp","img/greys-2.webp"],
    desc:"Diseño de flyer y poster para Grey's Anatomy combinando fotografía médica con tipografía editorial y paleta de colores fría y dramática."},
 
-  {id:"sueter7", featured:1, tipo:"academico", title:"Sueter 7 — Proyecto Final", cat:"Branding · Web · Campaña", grupo:"Branding", tools:["Illustrator","Photoshop","Figma"],
+  {id:"sueter7", featured:1, tipo:"cliente", title:"Sueter 7 — Proyecto Final", cat:"Branding · Web · Campaña", grupo:"Branding", tools:["Illustrator","Photoshop","Figma"],
    link:"https://sueter7-villa-quien.vercel.app/", pdf:"pdf/sueter7-manual-de-marca.pdf",
    images:["img/sueter7-1.webp","img/sueter7-2.webp","img/sueter7-3.webp","img/sueter7-4.webp","img/sueter7-5.webp","img/sueter7-6.webp","img/sueter7-7.webp","img/sueter7-8.webp","img/sueter7-9.webp","img/sueter7-10.webp","img/sueter7-11.webp","img/sueter7-12.webp","img/sueter7-13.webp","img/sueter7-14.webp","img/sueter7-15.webp","img/sueter7-16.webp","img/sueter7-17.webp","img/sueter7-18.webp","img/sueter7-19.webp","img/sueter7-20.webp","img/sueter7-21.webp","img/sueter7-22.webp","img/sueter7-23.webp","img/sueter7-24.webp","img/sueter7-25.webp","img/sueter7-26.webp","img/sueter7-27.webp"],
    desc:"Proyecto final de Diseño Gráfico: identidad visual completa para Sueter 7, banda de Guernica. Bajo el concepto \"Lo íntimo se vuelve colectivo\", el manual abarca logo y versiones, paleta, tipografía, recursos gráficos, fotografía e ilustración, la web del disco, catálogo de merch, posteos e historias, campaña del disco, afiches de vía pública y experiencias de realidad aumentada. Trabajo en equipo con Martín Knoll, Sofía Romero y Sofía Reinoso."},
@@ -103,7 +103,7 @@ const PROJECTS = [
    images:["img/infografia-mockup.webp","img/infografia-flo-jo.webp"],
    desc:"Infografía sobre Florence Griffith-Joyner, la mujer más rápida de la historia. Datos biográficos, récords mundiales y análisis de su técnica atlética."},
 
-  {id:"otHayim", cover:"img/ot-hayim-mockup.webp", tipo:"voluntario", title:"Ot Hayim — אות חיים", cat:"Diseño social & editorial", grupo:"Otros", tools:["Illustrator","Photoshop"],
+  {id:"otHayim", cover:"img/ot-hayim-mockup.webp", tipo:"cliente", title:"Ot Hayim — אות חיים", cat:"Diseño social & editorial", grupo:"Otros", tools:["Illustrator","Photoshop"],
    images:["img/ot-hayim-mockup.webp","img/ot-hayim.webp"],
    desc:"Proyecto conmemorativo donde diseñadores voluntarios colaboran con familias en duelo para crear tipografías digitales basadas en la letra real de sus seres queridos perdidos el 7 de octubre. Una Huella Digital."},
 
@@ -163,10 +163,10 @@ const PROJECTS = [
   {id:"conceptosPublicidad", tipo:"academico", title:"Conceptos publicitarios", cat:"Publicidad · Carpeta", grupo:"Publicidad", tools:["Photoshop","Illustrator"], images:[],
    folder:["cocaCola","nike","squidGame","planetB","greysAnatomy"],
    desc:"Piezas publicitarias conceptuales hechas en la facultad, sobre marcas y series reales. No son encargos de esas marcas."},
-  {id:"catalogos", title:"Catálogos", cat:"Diseño editorial · Carpeta", grupo:"Editorial", tools:["Illustrator","Photoshop"], images:[],
+  {id:"catalogos", tipo:"cliente", title:"Catálogos", cat:"Diseño editorial · Carpeta", grupo:"Editorial", tools:["Illustrator","Photoshop"], images:[],
    folder:["studioSweatersCatalog","zapatosCatalog","cosmeticaCatalog"],
    desc:"Catálogos editoriales de producto: indumentaria, calzado y cosmética premium."},
-  {id:"redesContenido", title:"Contenido para redes", cat:"Redes Sociales · Carpeta", grupo:"Redes", tools:["Photoshop","Illustrator"], images:[],
+  {id:"redesContenido", tipo:"cliente", title:"Contenido para redes", cat:"Redes Sociales · Carpeta", grupo:"Redes", tools:["Photoshop","Illustrator"], images:[],
    folder:["elementosGraficos","graphicDesignTrends","modasActuales","habilidades"],
    desc:"Carruseles educativos para Instagram sobre tendencias, herramientas y elementos gráficos del diseño contemporáneo."},
 ];
