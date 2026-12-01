@@ -174,7 +174,7 @@ const PAGES = {
     const s = T().services;
     const icons = ["✦", "▣", "◎"];
     return `
-    <header class="page-head"><div class="wrap">
+    <header class="page-head svc-head"><div class="wrap">
       <span class="mono">${s.label}</span>
       <h1 class="display">${s.title1}<br><span class="wine">${s.title2}</span><br>${s.title3}</h1>
       <p>${s.intro}</p>
@@ -186,14 +186,14 @@ const PAGES = {
     </div></section>
     <section class="alt"><div class="wrap">
       ${secHead(s.processLabel, s.processTitle, s.processAccent)}
-      <div class="steps">${s.process.map(([ti, d], i) => `<div class="step rv"><span class="big">0${i + 1}</span><span class="mono wine">0${i + 1}</span><h3>${ti}</h3><p>${d}</p></div>`).join("")}</div>
+      <div class="steps">${s.process.map(([ti, d], i) => `<div class="step rv"><span class="big">0${i + 1}</span><h3>${ti}</h3><p>${d}</p></div>`).join("")}</div>
     </div></section>
-    <section><div class="wrap" style="max-width:900px">
+    <section><div class="wrap">
       ${secHead(s.detailLabel, s.detailTitle, s.detailAccent)}
-      ${s.items.map(([ti, sub, items], i) => `<div class="acc rv"><button><span class="num">0${i + 1}</span><span><h3>${ti}</h3></span><span class="pm">+</span></button>
+      ${s.items.map(([ti, sub, items], i) => `<div class="acc rv${i === 0 ? " open" : ""}"><button aria-expanded="${i === 0}"><span class="num">0${i + 1}</span><span><h3>${ti}</h3><span class="acc-tags">${items.slice(0, 5).map(([n]) => `<span>${esc(n)}</span>`).join("")}</span></span><span class="pm">+</span></button>
         <div class="body">${items.map(([n, d]) => `<div class="item"><span><b>${n}</b><span>${d}</span></span></div>`).join("")}</div></div>`).join("")}
     </div></section>
-    <section class="alt"><div class="wrap" style="max-width:900px">
+    <section class="alt"><div class="wrap">
       ${secHead(s.faqLabel, s.faqTitle, s.faqAccent)}
       ${s.faq.map(([q, a]) => `<div class="acc faq rv"><button><h3>${q}</h3><span class="pm">+</span></button><div class="body"><p>${a}</p></div></div>`).join("")}
     </div></section>
@@ -476,7 +476,7 @@ function bindPage() {
     $("#bq").addEventListener("input", renderPosts);
     $("#btags").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#btags button").forEach(x => x.classList.toggle("on", x === b)); renderPosts(); });
   }
-  $$(".acc > button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  $$(".acc > button").forEach(b => b.addEventListener("click", () => { const o = b.parentElement.classList.toggle("open"); b.setAttribute("aria-expanded", o); }));
   const f = $("#cform");
   if (f) f.addEventListener("submit", e => {
     e.preventDefault(); const d = new FormData(f), t = T().contact;

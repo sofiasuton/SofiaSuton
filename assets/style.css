@@ -505,3 +505,14 @@ html.has-cursor input:not([type=checkbox]):not([type=radio]):not([type=submit]):
   .sec-head{margin-bottom:1.6rem}
   .page-head{padding-top:40px}
 }
+
+/* ===== Servicios ===== */
+.svc-head h1{font-size:clamp(2.2rem,5.6vw,5.2rem)}
+.acc-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.acc-tags span{font-size:.72rem;padding:.2rem .6rem;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.acc.open .acc-tags{display:none}
+.acc>button{align-items:flex-start}
+.acc .num,.acc .pm{margin-top:.15rem}
+.acc.faq>button{align-items:center}
+.step .big{position:static;display:block;font-size:3.6rem;line-height:1;color:var(--wine);opacity:.22}
+.step h3{margin-top:.8rem}
