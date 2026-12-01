@@ -62,8 +62,8 @@ const PROJECTS = [
    images:["img/open25-mockup.webp","img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
    desc:"Sistema de diseño completo para Open 25: tipografías, paleta cromática, componentes y guía de estilo que unifican toda la identidad visual de la marca."},
 
-  {id:"vorka", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
-   images:["img/vorka-1.webp","img/vorka-2.webp","img/vorka-3.webp","img/vorka-4.webp","img/vorka-5.webp"],
+  {id:"vorka", cover:"img/vorka-mockup.webp", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/vorka-mockup.webp","img/vorka-1.webp","img/vorka-2.webp","img/vorka-3.webp","img/vorka-4.webp","img/vorka-5.webp"],
    desc:"Diseño de identidad visual completa para Vorka Digital Agency. Logotipo con tipografía texturizada y estrella característica, aplicado en múltiples versiones."},
 
   {id:"lumina", tipo:"cliente", title:"Lúmina", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator","Photoshop"],
