@@ -62,13 +62,13 @@ const PROJECTS = [
    images:["img/open25-mockup.webp","img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
    desc:"Sistema de diseño completo para Open 25: tipografías, paleta cromática, componentes y guía de estilo que unifican toda la identidad visual de la marca."},
 
-  {id:"vorka", cover:"img/vorka-mockup.webp", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
-   images:["img/vorka-mockup.webp","img/vorka-1.webp","img/vorka-2.webp","img/vorka-3.webp","img/vorka-4.webp","img/vorka-5.webp"],
-   desc:"Diseño de identidad visual completa para Vorka Digital Agency. Logotipo con tipografía texturizada y estrella característica, aplicado en múltiples versiones."},
+  {id:"vorka", cover:"img/vorka-m09.webp", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/vorka-m09.webp","img/vorka-m01.webp","img/vorka-m02.webp","img/vorka-m03.webp","img/vorka-m04.webp","img/vorka-m05.webp","img/vorka-m06.webp","img/vorka-m07.webp","img/vorka-m08.webp","img/vorka-m10.webp","img/vorka-m11.webp"], pdf:"pdf/vorka-manual-de-marca.pdf",
+   desc:"Identidad visual y manual de marca para Vorka, agencia digital. Logotipo con tipografía texturizada y la estrella como símbolo, paleta monocromática (negro, grafito y hueso), tipografías Archivo y Lato, reglas de uso y aplicaciones: gorras, remeras, banner de oficina y feed de Instagram."},
 
-  {id:"lumina", tipo:"cliente", title:"Lúmina", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator","Photoshop"],
-   images:["img/lumina-1.webp","img/lumina-2.webp"],
-   desc:"Identidad visual y packaging para Lúmina, marca de productos premium. Diseño minimalista con dorados y texturas que transmiten lujo y sofisticación."},
+  {id:"lumina", tipo:"cliente", cover:"img/lumina-m01.webp", title:"Lúmina", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator","Photoshop"],
+   images:["img/lumina-m01.webp","img/lumina-m02.webp","img/lumina-m03.webp","img/lumina-m04.webp","img/lumina-m05.webp","img/lumina-m06.webp","img/lumina-m07.webp","img/lumina-m08.webp","img/lumina-m09.webp","img/lumina-m10.webp","img/lumina-m11.webp","img/lumina-m12.webp","img/lumina-m13.webp","img/lumina-m14.webp","img/lumina-m15.webp"], pdf:"pdf/lumina-manual-de-marca.pdf",
+   desc:"Identidad visual, manual de marca y packaging para Lúmina, marca de cuidado solar: autobronceante, protector solar y post solar. Un sol naciente que abraza el nombre, base arena con un color por línea, tipografía editorial y aplicaciones en envases, cajas, neceser y tote bags. «La luz que te cuida.»"},
 
   {id:"damePizza", cover:"img/dame-pizza-mockup.webp", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Figma"],
    images:["img/dame-pizza-mockup.webp","img/dame-pizza-1.webp","img/dame-pizza-2.webp","img/dame-pizza-3.webp","img/dame-pizza-4.webp"],
