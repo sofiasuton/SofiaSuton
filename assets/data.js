@@ -62,7 +62,7 @@ const PROJECTS = [
    images:["img/open25-mockup.webp","img/open25-portada.webp"], pdf:"pdf/open25-design-system.pdf",
    desc:"Sistema de diseño completo para Open 25: tipografías, paleta cromática, componentes y guía de estilo que unifican toda la identidad visual de la marca."},
 
-  {id:"vorka", cover:"img/vorka-m09.webp", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
+  {id:"vorka", cover:"img/vorka-mockup.webp", title:"Vorka Digital Agency", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
    images:["img/vorka-m09.webp","img/vorka-m01.webp","img/vorka-m02.webp","img/vorka-m03.webp","img/vorka-m04.webp","img/vorka-m05.webp","img/vorka-m06.webp","img/vorka-m07.webp","img/vorka-m08.webp","img/vorka-m10.webp","img/vorka-m11.webp"], pdf:"pdf/vorka-manual-de-marca.pdf",
    desc:"Identidad visual y manual de marca para Vorka, agencia digital. Logotipo con tipografía texturizada y la estrella como símbolo, paleta monocromática (negro, grafito y hueso), tipografías Archivo y Lato, reglas de uso y aplicaciones: gorras, remeras, banner de oficina y feed de Instagram."},
 
@@ -180,7 +180,7 @@ const PROJECTS = [
 ];
 
 const WEBS = [ // [nombre, link, captura en img/webs/]
-  ["Merlon FL","https://merlonfl.com/","merlon"],["South Star Metal","https://southstarmetalllc.com/","southstar"],["Apnat Foods","https://apnatfoodsllc.com/","apnat"],
+  ["Sueter 7","https://sueter7-villa-quien.vercel.app/","sueter7"],["Merlon FL","https://merlonfl.com/","merlon"],["South Star Metal","https://southstarmetalllc.com/","southstar"],["Apnat Foods","https://apnatfoodsllc.com/","apnat"],
   ["GAP Digital IT","https://www.gapdigitalit.com/","gap"],["Five Digital FL","https://www.fivedigitalfl.com/","five"],["Cargo Agro FL","https://www.cargoagrofl.com/","cargo"],
   ["Jota Tex FL","https://www.jotatexfl.com/","jota"],["Balbrick FL","https://www.balbrickfl.com/","balbrick"],["Nomi Grano","https://www.nomigrano.com/","nomigrano"],
   ["Ali Estate LLC","https://www.aliestatellc.com/","aliestate"],["Roland Estate","https://rolandestate.com/","roland"],["RSC World Logistics","https://rscworldlogistics.com/","rsc"]
