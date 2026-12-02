@@ -161,7 +161,7 @@ const PROJECTS = [
    desc:"Comunidad judía en Instagram (@neshama.latam) que creamos y llevamos adelante con Shiru: diseño de carruseles, posteos, historias y reels. Series de historias del 7 de octubre (hermanos Cunio, familia Bibas, a tres años), parashá de la semana, explicaciones sobre tzedaká o mezuzá, coberturas en vivo y sorteos con marcas. Más de 3.200 seguidores y 32 mil visualizaciones en los últimos 30 días (noviembre 2026)."},
   /* ---------- CARPETAS (agrupan proyectos; los de adentro llevan inFolder:true) ---------- */
   {id:"conceptosPublicidad", tipo:"academico", title:"Conceptos publicitarios", cat:"Publicidad · Carpeta", grupo:"Publicidad", tools:["Photoshop","Illustrator"], images:[],
-   folder:["cocaCola","nike","squidGame","planetB","greysAnatomy"],
+   folder:["squidGame","greysAnatomy","cocaCola","nike","planetB"], cover:"img/conceptos-cover.webp",
    desc:"Piezas publicitarias conceptuales hechas en la facultad, sobre marcas y series reales. No son encargos de esas marcas."},
   {id:"catalogos", tipo:"cliente", title:"Catálogos", cat:"Diseño editorial · Carpeta", grupo:"Editorial", tools:["Illustrator","Photoshop"], images:[],
    folder:["studioSweatersCatalog","zapatosCatalog","cosmeticaCatalog"],

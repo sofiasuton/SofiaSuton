@@ -598,3 +598,5 @@ form.cf[hidden]{display:none}
 
 .fpage{background:transparent;overflow:hidden}
 .fpage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+
+.collage.two{grid-template-columns:1fr 1fr;grid-template-rows:1fr}

@@ -67,7 +67,7 @@ const card = p => {
   const tag = has(p.folder) ? f.folder : has(p.flip) ? f.flip : has(p.videos) ? f.video : p.phone && has(p.phone.feed) ? f.feed : p.pdf ? f.pdf : p.link ? (p.grupo === "Apps" ? f.app : f.web) : f.gallery;
   return `<article class="card rv" data-id="${p.id}" tabindex="0">
     <div class="thumb">
-      ${has(p.folder) ? `<div class="collage">${p.folder.slice(0, 4).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="${esc(L(byId(id), "title"))}">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
+      ${has(p.folder) && !p.cover ? `<div class="collage${(p.collage || []).length === 2 ? " two" : ""}">${(p.collage || p.folder.slice(0, 4)).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="${esc(L(byId(id), "title"))}">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
       ${p.tipo === "cliente" ? tipoTag(p) : ""}<span class="tag">${tag}</span>
     </div>
     <div class="cmeta"><p class="mono">${esc(catOf(p))}</p>${p.year ? `<span class="mono cyear">${p.year}</span>` : ""}</div><h3>${esc(L(p, "title"))}</h3>${hiceOf(p) ? `<p class="chice">${esc(hiceOf(p))}</p>` : ""}</article>`;
