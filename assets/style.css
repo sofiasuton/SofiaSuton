@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem}
 /* ===== Revista que se hojea ===== */
 .book{background:radial-gradient(ellipse at 50% 40%,#fff 0%,var(--soft) 70%);padding:2rem 1.5rem 1rem;direction:ltr}
 [data-theme="dark"] .book{background:radial-gradient(ellipse at 50% 40%,#3a2a30,var(--soft) 70%)}
-#flip{margin:0 auto;max-width:860px}
+#flip{margin:0 auto;max-width:100%}
 #flip .stf__item{box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
 .book-ctl{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:1.2rem}
 .book-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer}
@@ -592,3 +592,6 @@ form.cf[hidden]{display:none}
 .wmeta .arr{font-size:.75rem}
 @media (max-width:1100px){.webgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.webgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.wmeta{padding:.4rem .45rem}.wmeta b{font-size:.62rem}.wmeta small{display:none}.wmeta .arr{display:none}}
+
+.book{padding:1.6rem 1rem .8rem;overflow:hidden}
+#flip .stf__item img,#flip img{object-fit:cover}
