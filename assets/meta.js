@@ -26,7 +26,7 @@ const META = {
   cafeteria:     { year: "2025", areas: ["web", "branding"], hice: ["App de pedidos + design system", "Ordering app + design system", "אפליקציית הזמנות + מערכת עיצוב"] },
   mindy:         { year: "2026", areas: ["branding"], hice: ["Identidad + presentación de marca", "Identity + brand presentation", "זהות + מצגת מותג"] },
   barracas:      { year: "2026", areas: ["branding"], hice: ["Identidad + manual de marca", "Identity + brand guidelines", "זהות + ספר מותג"] },
-  cruda:         { year: "2026", areas: ["branding", "packaging", "redes"], hice: ["Identidad + aplicaciones", "Identity + applications", "זהות + יישומים"] },
+  cruda:         { year: "2026", areas: ["branding", "packaging", "redes"], hice: ["Identidad + feed de Instagram", "Identity + Instagram feed", "זהות + פיד אינסטגרם"] },
   sofiacampos:   { areas: ["branding"], hice: ["Identidad + merchandising", "Identity + merchandise", "זהות + מרצ׳נדייז"] },
   infografia:    { year: "2025", areas: ["editorial"], hice: ["Infografía", "Infographic", "אינפוגרפיקה"] },
   otHayim:       { year: "2025", areas: ["editorial"], hice: ["Pieza editorial solidaria", "Editorial piece for a nonprofit", "עבודה עריכתית לעמותה"] },
