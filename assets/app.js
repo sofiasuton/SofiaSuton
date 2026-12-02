@@ -390,7 +390,9 @@ function drawProject() {
     fl.style.width = (two ? pw * 2 : pw) + "px"; fl.style.height = ph + "px";
     book = new St.PageFlip(fl, { width: pw, height: ph, size: "fixed", usePortrait: !two, autoSize: false, showCover: true, maxShadowOpacity: .45, mobileScrollSupport: false, drawShadow: true });
     book.loadFromImages(p.flip.map(src));
-    book.on("flip", e => { const el = $("#bookpg"); if (el) el.textContent = (e.data + 1) + " / " + p.flip.length; });
+    const center = i => { fl.style.transform = !two ? "" : i === 0 ? `translateX(${-pw / 2}px)` : i >= p.flip.length - 1 ? `translateX(${pw / 2}px)` : ""; };
+    fl.style.transition = "transform .6s ease"; center(0);
+    book.on("flip", e => { center(e.data); const el = $("#bookpg"); if (el) el.textContent = (e.data + 1) + " / " + p.flip.length; });
   }
 }
 function drawFolder(f) {
