@@ -92,7 +92,7 @@ const PROJECTS = [
    desc:"Identidad visual completa para el barrio de Barracas. Incluye diseño de logotipo con la letra \"B\" modular y colorida, manual de marca, afiches para eventos de diseño urbano y línea de merchandising aplicada."},
 
   {id:"cruda", cover:"img/cruda-4.webp", title:"Cruda", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
-   images:["img/cruda-1.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
+   images:["img/cruda-1.webp","img/cruda-post.webp","img/cruda-2.webp","img/cruda-3.webp","img/cruda-4.webp","img/cruda-5.webp","img/cruda-6.webp"],
    desc:"Identidad visual completa para Cruda, una cafetería de especialidad. Incluye diseño de logotipo, paleta cromática en tonos crudos y tierra, packaging, stickers, merchandising y menú impreso."},
 
   {id:"sofiacampos", cover:"img/sofia-campos-cover.webp", featured:4, title:"Sofía Campos", cat:"Branding & Identidad", grupo:"Branding", tools:["Illustrator","Photoshop"],
