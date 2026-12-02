@@ -595,3 +595,6 @@ form.cf[hidden]{display:none}
 
 .book{padding:1.6rem 1rem .8rem;overflow:hidden}
 #flip .stf__item img,#flip img{object-fit:cover}
+
+.fpage{background:transparent;overflow:hidden}
+.fpage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
