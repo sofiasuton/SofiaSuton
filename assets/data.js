@@ -17,7 +17,7 @@ const FORMSPREE_ID = "";
 const WEB3FORMS_KEY = ""; // clave de web3forms.com: con esto el formulario manda los mensajes a tu mail
 
 // CV para descargar (PDF dentro de la carpeta pdf/). Si queda vacío, el botón no aparece.
-const CV = { es: "", en: "", he: "" };
+const CV = { es: "pdf/cv-sofia-suton-es.pdf", en: "pdf/cv-sofia-suton-en.pdf", he: "pdf/cv-sofia-suton-he.pdf" };
 
 /* ---------- PROYECTOS ----------
    grupo: Apps | Publicidad | Branding | Editorial | Redes | Otros
