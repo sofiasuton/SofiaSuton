@@ -376,6 +376,7 @@ function drawProject() {
       <div class="mact">
         ${p.pdf ? `<button class="btn btn-ghost" data-pdf="${p.id}">${t.seePdf}</button>` : ""}
         ${p.link ? `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener">${t.goPage}</a>` : ""}
+        ${p.ref && byId(p.ref) ? `<button class="btn btn-ghost" data-ref="${p.ref}">${t.seeFull}</button>` : ""}
         <button class="btn btn-ghost" data-copylink>${t.copyLink}</button>
         <a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.startProject}</a>
       </div>
@@ -446,6 +447,7 @@ modal.addEventListener("click", e => {
   if (th) { cur.img = +th.dataset.k; showImg(p); }
   if (pr) { cur.i = (cur.i + +pr.dataset.proj + cur.list.length) % cur.list.length; cur.img = 0; cur.story = 0; drawProject(); }
   if (pdf) openPdf(pdf.dataset.pdf);
+  const rf = e.target.closest("[data-ref]"); if (rf) openProject(rf.dataset.ref);
 });
 document.addEventListener("keydown", e => {
   if (!modal.classList.contains("open")) return;
