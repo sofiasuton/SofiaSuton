@@ -600,3 +600,29 @@ form.cf[hidden]{display:none}
 .fpage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
 
 .collage.two{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+
+/* ---------- Case study layout (proyectos con secciones) ---------- */
+.mbox.case .case-hero{background:var(--soft);cursor:zoom-in}
+.mbox.case .case-hero img{display:block;width:100%;max-height:70vh;object-fit:cover}
+.case-toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .4rem}
+.case-toc a{display:inline-flex;gap:.45rem;align-items:center;padding:.4rem .85rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--ink);text-decoration:none;transition:.2s}
+.case-toc a:hover{border-color:var(--wine);color:var(--wine)}
+.case-toc .mono{font-size:.6rem;color:var(--wine)}
+.case-sec{padding:1.6rem 1.6rem .4rem;border-top:1px solid var(--line);scroll-margin-top:12px}
+.case-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;margin-bottom:1rem}
+.case-h h4{font-family:Syne;font-size:1.35rem;margin:0}
+.case-h p{flex-basis:100%;margin:.1rem 0 0;opacity:.75;font-size:.92rem;max-width:62ch}
+.case-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr);align-items:start}
+.case-grid.c1{grid-template-columns:1fr}.case-grid.c3{grid-template-columns:repeat(3,1fr)}.case-grid.c4{grid-template-columns:repeat(4,1fr)}
+.case-it{border:0;padding:0;background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;display:block}
+.case-it.wide{grid-column:1/-1}
+.case-it img{display:block;width:100%;height:auto;transition:transform .5s}
+.case-it:hover img{transform:scale(1.02)}
+.zoom.case-z{cursor:default}
+.zoom.case-z img{max-height:86vh;max-width:88vw;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.znav,.zx{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.znav:hover,.zx:hover{background:rgba(255,255,255,.28)}
+.znav.p{left:2vw;top:50%;transform:translateY(-50%)}.znav.n{right:2vw;top:50%;transform:translateY(-50%)}
+.zx{top:2vh;right:2vw}
+.zoom .zc{position:absolute;bottom:2.5vh;left:50%;transform:translateX(-50%);color:#fff;font-size:.72rem;opacity:.8}
+@media (max-width:700px){.case-grid,.case-grid.c1,.case-grid.c3{grid-template-columns:1fr}.case-grid.c4{grid-template-columns:repeat(2,1fr)}.case-sec{padding:1.2rem 1rem .3rem}}

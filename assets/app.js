@@ -342,11 +342,50 @@ function phoneStories(p) {
     <button class="tap l" data-st="-1" aria-label="Anterior"></button><button class="tap r" data-st="1" aria-label="Siguiente"></button>
   </div></div>`;
 }
-let storyTimer, book;
+let storyTimer, book, ZL = [], ZI = 0;
+const secT = s => (s.t && (s.t[lang] || s.t.es)) || "";
+const thumbOr = (im, cols) => (cols || 2) >= 3 ? thumb(im) : src(im);
+function drawCase(p) {
+  const t = T().projects; ZL = p.sections.flatMap(s => s.imgs);
+  const hero = p.hero || p.sections[0].imgs[0];
+  let k = -1;
+  $("#mbox").className = "mbox case";
+  $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
+    ${cur.parent ? `<button class="mback" data-back>‹ ${esc(L(byId(cur.parent.list[cur.parent.i]), "title"))}</button>` : ""}
+    <div class="case-hero" data-zi="${ZL.indexOf(hero)}"><img src="${src(hero)}" alt="${esc(L(p, "title"))}"></div>
+    <div class="minfo mtop mdesc">
+      <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
+      <h3 id="mtitle">${esc(L(p, "title"))}</h3>
+      ${p.tools.length ? `<div class="tools">${p.tools.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+      <p>${esc(L(p, "desc"))}</p>
+      ${notaOf(p)}
+      <nav class="case-toc">${p.sections.map((s, i) => `<a href="#" data-sec="${i}"><span class="mono">${String(i + 1).padStart(2, "0")}</span>${esc(secT(s))}</a>`).join("")}</nav>
+    </div>
+    ${p.sections.map((s, i) => `<section class="case-sec" id="sec${i}">
+      <div class="case-h"><span class="mono wine">${String(i + 1).padStart(2, "0")}</span><h4>${esc(secT(s))}</h4>${s.d ? `<p>${esc(s.d[lang] || s.d.es)}</p>` : ""}</div>
+      <div class="case-grid c${s.cols || 2}">${s.imgs.map((im, j) => { k++; return `<button class="case-it${s.wide && s.wide.includes(j) ? " wide" : ""}" data-zi="${k}"><img src="${thumbOr(im, s.cols)}" loading="lazy" alt="${esc(L(p, "title"))} — ${esc(secT(s))} ${j + 1}"></button>`; }).join("")}</div>
+    </section>`).join("")}
+    <div class="minfo mbottom">
+      <div class="mact">
+        ${p.link ? `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener">${t.goPage}</a>` : ""}
+        <button class="btn btn-ghost" data-copylink>${t.copyLink}</button>
+        <a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.startProject}</a>
+      </div>
+    </div>
+    ${cur.list.length > 1 ? `<div class="mfoot"><button data-proj="-1">‹ ${t.prev}</button><span>${cur.i + 1} / ${cur.list.length}</span><button data-proj="1">${t.next} ›</button></div>` : ""}`;
+  waDecorate(); afterDraw(p.id);
+}
+function zoomTo(i) {
+  ZI = (i + ZL.length) % ZL.length; let z = $("#mbox .zoom.case-z");
+  if (!z) { $("#mbox").insertAdjacentHTML("beforeend", `<div class="zoom case-z"><img alt=""><button class="znav p" data-zn="-1" aria-label="Anterior">‹</button><button class="znav n" data-zn="1" aria-label="Siguiente">›</button><button class="zx" data-zx aria-label="Cerrar">×</button><span class="zc mono"></span></div>`); z = $("#mbox .zoom.case-z"); }
+  z.querySelector("img").src = src(ZL[ZI]); z.querySelector(".zc").textContent = `${ZI + 1} / ${ZL.length}`;
+}
+
 function drawProject() {
   clearTimeout(storyTimer); if (book) { try { book.destroy(); } catch (e) {} book = null; }
   const p = PROJECTS.find(x => x.id === cur.list[cur.i]), t = T().projects, n = p.images.length;
   if (has(p.folder)) { drawFolder(p); return afterDraw(p.id); }
+  if (has(p.sections)) { drawCase(p); return; }
   const feed = p.phone && has(p.phone.feed), showcase = feed || has(p.stories);
   $("#mbox").className = "mbox";
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
@@ -432,6 +471,10 @@ function closeModal() {
 modal.addEventListener("click", e => {
   const p = PROJECTS.find(x => x.id === cur.list[cur.i]);
   if (e.target === modal || e.target.closest("[data-close]")) return closeModal();
+  const zn = e.target.closest("[data-zn]"); if (zn) return zoomTo(ZI + +zn.dataset.zn);
+  if (e.target.closest("[data-zx]") || (e.target.classList && e.target.classList.contains("case-z"))) return $("#mbox .case-z").remove();
+  const zi = e.target.closest("[data-zi]"); if (zi && +zi.dataset.zi >= 0) return zoomTo(+zi.dataset.zi);
+  const sc = e.target.closest("[data-sec]"); if (sc) { e.preventDefault(); const el = $("#sec" + sc.dataset.sec); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const zm = e.target.closest("[data-zoom]"); if (zm) return zm.remove();
   if (e.target.closest("[data-copylink]")) { navigator.clipboard.writeText(location.href).then(() => toast(T().projects.linkCopied), () => toast(location.href)); return; }
   const ch = e.target.closest("[data-child]");
@@ -451,6 +494,8 @@ modal.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (!modal.classList.contains("open")) return;
+  const cz = $("#mbox .case-z");
+  if (cz) { if (e.key === "Escape") return cz.remove(); if (e.key === "ArrowRight" || e.key === "ArrowLeft") return zoomTo(ZI + (e.key === "ArrowRight" ? 1 : -1)); }
   if (e.key === "Escape") return closeModal();
   if (e.key === "Tab") {
     const f = $$('#mbox button, #mbox a[href], #mbox video, #mbox iframe').filter(x => x.offsetParent !== null);
