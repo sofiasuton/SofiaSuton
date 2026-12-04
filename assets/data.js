@@ -218,7 +218,7 @@ const PROJECTS = [
 ];
 
 const WEBS = [ // [nombre, link, captura en img/webs/]
-  ["Sueter 7","https://sueter7-villa-quien.vercel.app/","sueter7"],["Merlon FL","https://merlonfl.com/","merlon"],["South Star Metal","https://southstarmetalllc.com/","southstar"],["Apnat Foods","https://apnatfoodsllc.com/","apnat"],
+  ["Sueter 7","https://sueter7-villa-quien.vercel.app/","sueter7"],["Cuzzi Interior Design","https://cuzzi-interior-design.netlify.app/","cuzzi"],["Merlon FL","https://merlonfl.com/","merlon"],["South Star Metal","https://southstarmetalllc.com/","southstar"],["Apnat Foods","https://apnatfoodsllc.com/","apnat"],
   ["GAP Digital IT","https://www.gapdigitalit.com/","gap"],["Five Digital FL","https://www.fivedigitalfl.com/","five"],["Cargo Agro FL","https://www.cargoagrofl.com/","cargo"],
   ["Jota Tex FL","https://www.jotatexfl.com/","jota"],["Balbrick FL","https://www.balbrickfl.com/","balbrick"],["Nomi Grano","https://www.nomigrano.com/","nomigrano"],
   ["Ali Estate LLC","https://www.aliestatellc.com/","aliestate"],["Roland Estate","https://rolandestate.com/","roland"],["RSC World Logistics","https://rscworldlogistics.com/","rsc"]
