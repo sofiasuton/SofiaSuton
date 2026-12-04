@@ -347,12 +347,12 @@ const secT = s => (s.t && (s.t[lang] || s.t.es)) || "";
 const thumbOr = (im, cols) => (cols || 2) >= 3 ? thumb(im) : src(im);
 function drawCase(p) {
   const t = T().projects; ZL = p.sections.flatMap(s => s.imgs);
-  const hero = p.hero || p.sections[0].imgs[0];
+  const hero = p.hero === "none" ? null : (p.hero || p.sections[0].imgs[0]);
   let k = -1;
   $("#mbox").className = "mbox case";
   $("#mbox").innerHTML = `<button class="mclose" data-close aria-label="Cerrar">×</button>
     ${cur.parent ? `<button class="mback" data-back>‹ ${esc(L(byId(cur.parent.list[cur.parent.i]), "title"))}</button>` : ""}
-    <div class="case-hero" data-zi="${ZL.indexOf(hero)}"><img src="${src(hero)}" alt="${esc(L(p, "title"))}"></div>
+    ${hero ? `<div class="case-hero" data-zi="${ZL.indexOf(hero)}"><img src="${src(hero)}" alt="${esc(L(p, "title"))}"></div>` : ""}
     <div class="minfo mtop mdesc">
       <div class="mhead"><span class="mono wine">${esc(catOf(p))}${p.year ? " · " + p.year : ""}</span>${tipoTag(p)}</div>
       <h3 id="mtitle">${esc(L(p, "title"))}</h3>
