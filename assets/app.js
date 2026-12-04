@@ -367,6 +367,7 @@ function drawCase(p) {
     </section>`).join("")}
     <div class="minfo mbottom">
       <div class="mact">
+        ${p.pdf ? `<button class="btn btn-ghost" data-pdf="${p.id}">${t.seePdf}</button>` : ""}
         ${p.link ? `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener">${t.goPage}</a>` : ""}
         <button class="btn btn-ghost" data-copylink>${t.copyLink}</button>
         <a class="btn btn-primary" href="${WHATSAPP}" target="_blank" rel="noopener">${t.startProject}</a>
