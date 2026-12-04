@@ -9,8 +9,8 @@ const TIPOS = {
 };
 
 const TR = {
-  safa: { en: { cat: "App · Hebrew", desc: "UX/UI design of a mobile app for learning Hebrew. Hebrew interface with RTL navigation, onboarding flows and interactive exercises." },
-          he: { cat: "אפליקציה · עברית", desc: "עיצוב UX/UI לאפליקציה ללימוד עברית. ממשק בעברית עם ניווט מימין לשמאל, תהליכי קליטה ותרגילים אינטראקטיביים." } },
+  safa: { en: { cat: "App · Hebrew", desc: "UX/UI design of a mobile app for learning Hebrew. 500 levels organized into islands, each with its own lessons and audio quizzes. The app works in Spanish and in Hebrew, with the whole interface running right to left (RTL)." },
+          he: { cat: "אפליקציה · עברית", desc: "עיצוב UX/UI לאפליקציה ללימוד עברית. 500 שלבים שמאורגנים באיים, ולכל אי שיעורים וחידונים עם שמע. האפליקציה עובדת בספרדית ובעברית, עם ממשק מלא מימין לשמאל (RTL)." } },
   logos: { en: { title: "Logos", cat: "Branding · Folder", desc: "A selection of the logos I designed for clients, university projects and my own concepts. Each one shows its main version and how it lives within its brand system." },
           he: { title: "לוגואים", cat: "מיתוג · תיקייה", desc: "מבחר מהלוגואים שעיצבתי ללקוחות, לפרויקטים בלימודים ולקונספטים שלי. כל אחד מציג את הגרסה הראשית שלו ואיך הוא חי בתוך מערכת המותג." } },
   logoSueter7: { en: { cat: "Logo", desc: "Logotype for Sueter 7, a band from Guernica: pixelated letters that echo noise and rehearsal, with the 7 in red as an accent. It comes with a short S.7 seal." },
@@ -63,8 +63,8 @@ const TR = {
           he: { cat: "מיתוג וזהות", desc: "זהות חזותית וספר מותג ל-Vorka, סוכנות דיגיטלית. לוגו עם טקסטורה וכוכב כסמל, פלטה מונוכרומטית (שחור, גרפיט ועצם), הגופנים Archivo ו-Lato, כללי שימוש ויישומים: כובעים, חולצות, באנר למשרד ופיד אינסטגרם." } },
   lumina: { en: { cat: "Packaging & Branding", desc: "Visual identity, brand guidelines and packaging for Lúmina, a sun care brand: self-tanner, sunscreen and after-sun. A rising sun that embraces the name, a sand base with one color per line, editorial typography and applications on bottles, boxes, a toiletry bag and tote bags. “The light that cares for you.”" },
           he: { cat: "אריזה ומיתוג", desc: "זהות חזותית, ספר מותג ואריזות ל-Lúmina, מותג להגנה מהשמש: שיזוף עצמי, קרם הגנה ואחרי שמש. שמש עולה שמחבקת את השם, בסיס חולי עם צבע לכל קו, טיפוגרפיה עריכתית ויישומים על בקבוקים, קופסאות, תיק טואלטיקה ותיקי בד." } },
-  damePizza: { en: { cat: "Branding & Packaging", desc: "Full identity for Dame Pizza: logo, pizza boxes, stationery and digital pieces. A vibrant street aesthetic for a young brand." },
-          he: { cat: "מיתוג ואריזה", desc: "זהות מלאה ל-Dame Pizza: לוגו, קופסאות פיצה, ניירת ועבודות דיגיטליות. אסתטיקה רחובית ותוססת למותג צעיר." } },
+  damePizza: { en: { cat: "Branding & Packaging", desc: "Full identity for Dame Pizza, a pizza-by-the-slice spot: character, wordmark and a brand guide with logo versions, clear space, palette, typography, graphic elements and don'ts. Applied to packaging (boxes, cup and bag), uniform and merch, menu and stationery, social media and the storefront. A rustic, casual and friendly look for a young brand." },
+          he: { cat: "מיתוג ואריזות", desc: "זהות מלאה ל-Dame Pizza, פיצרייה למשולשים: דמות, לוגוטייפ וספר מותג עם גרסאות לוגו, שטח מוגן, פלטה, טיפוגרפיה, אלמנטים גרפיים ושימושים אסורים. מיושם על אריזות (קופסאות, כוס ושקית), מדים ומרצ'נדייז, תפריט ונייר מכתבים, רשתות חברתיות וחזית החנות. מראה כפרי, קליל וידידותי למותג צעיר." } },
   narom: { en: { cat: "Packaging & Branding", desc: "Identity and brand book for Narom, a specialty coffee shop: logo and variants, palette, type, mascot illustration, applications and social posts." },
           he: { cat: "אריזה ומיתוג", desc: "זהות וספר מותג ל-Narom, בית קפה ספשלטי: לוגו וגרסאות, פלטה, טיפוגרפיה, איור קמע, יישומים ופוסטים לרשתות." } },
   cafeteria: { en: { cat: "UI Design & Branding", desc: "Design system and interface prototype for a coffee shop: digital menu, ordering flows and UI components consistent with the brand." },

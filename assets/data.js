@@ -26,8 +26,8 @@ const CV = { es: "pdf/cv-sofia-suton-es.pdf", en: "pdf/cv-sofia-suton-en.pdf", h
    link: opcional, botón "Ir a la página"                       */
 const PROJECTS = [
   {id:"safa", cover:"img/safa-mockup.webp", tipo:"cliente", title:"SAFA", cat:"App · Hebreo", grupo:"Apps", tools:["Figma","React"], link:"https://safa-app.base44.app/",
-   images:["img/safa-mockup.webp","img/safa-logo.webp"],
-   desc:"Diseño UX/UI de una aplicación móvil para aprender hebreo. Interfaz en hebreo con navegación RTL, flujos de onboarding y ejercicios interactivos."},
+   images:["img/safa-mockup.webp","img/safa-levels.webp","img/safa-lessons.webp","img/safa-rtl.webp","img/safa-logo.webp"],
+   desc:"Diseño UX/UI de una aplicación móvil para aprender hebreo. 500 niveles organizados en islas, cada una con sus lecciones y quizzes con audio. La app funciona en español y en hebreo, con la interfaz completa de derecha a izquierda (RTL)."},
 
   {id:"cocaCola", inFolder:true, tipo:"academico", title:"Coca-Cola", cat:"Publicidad", grupo:"Publicidad", tools:["Photoshop","Illustrator"],
    images:["img/cocacola.webp"],
@@ -73,9 +73,9 @@ const PROJECTS = [
    images:["img/lumina-m01.webp","img/lumina-m02.webp","img/lumina-m03.webp","img/lumina-m04.webp","img/lumina-m05.webp","img/lumina-m06.webp","img/lumina-m07.webp","img/lumina-m08.webp","img/lumina-m09.webp","img/lumina-m10.webp","img/lumina-m11.webp","img/lumina-m12.webp","img/lumina-m13.webp","img/lumina-m14.webp","img/lumina-m15.webp"], pdf:"pdf/lumina-manual-de-marca.pdf",
    desc:"Identidad visual, manual de marca y packaging para Lúmina, marca de cuidado solar: autobronceante, protector solar y post solar. Un sol naciente que abraza el nombre, base arena con un color por línea, tipografía editorial y aplicaciones en envases, cajas, neceser y tote bags. «La luz que te cuida.»"},
 
-  {id:"damePizza", cover:"img/dame-pizza-mockup.webp", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Figma"],
-   images:["img/dame-pizza-mockup.webp","img/dame-pizza-1.webp","img/dame-pizza-2.webp","img/dame-pizza-3.webp","img/dame-pizza-4.webp"],
-   desc:"Identidad completa para Dame Pizza: logotipo, packaging de cajas, papelería y piezas digitales. Estética callejera y vibrante para una marca joven."},
+  {id:"damePizza", cover:"img/dame-pizza-pack.webp", title:"Dame Pizza", cat:"Branding & Packaging", grupo:"Branding", tools:["Illustrator","Photoshop","Figma"],
+   images:["img/dame-pizza-pack.webp", "img/dame-pizza-m01.webp", "img/dame-pizza-m02.webp", "img/dame-pizza-m03.webp", "img/dame-pizza-m04.webp", "img/dame-pizza-m05.webp", "img/dame-pizza-m06.webp", "img/dame-pizza-m07.webp", "img/dame-pizza-m08.webp", "img/dame-pizza-m09.webp", "img/dame-pizza-merch.webp", "img/dame-pizza-stat.webp", "img/dame-pizza-social.webp", "img/dame-pizza-store.webp", "img/dame-pizza-1.webp", "img/dame-pizza-2.webp", "img/dame-pizza-mockup.webp", "img/dame-pizza-3.webp", "img/dame-pizza-4.webp"],
+   desc:"Identidad completa para Dame Pizza, una pizzería al corte: personaje, logotipo y manual de marca con versiones, área de resguardo, paleta, tipografía, elementos gráficos y usos incorrectos. Aplicada en packaging (cajas, vaso y bolsa), uniforme y merch, menú y papelería, redes sociales y el frente del local. Estética rústica, casual y amistosa para una marca joven."},
 
   {id:"narom", title:"Narom", cat:"Packaging & Branding", grupo:"Branding", tools:["Illustrator"],
    cover:"img/narom-13.webp",

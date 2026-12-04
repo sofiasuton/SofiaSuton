@@ -21,7 +21,7 @@ const META = {
   open25:        { year: "2024", areas: ["branding", "web"], hice: ["Identidad + design system", "Identity + design system", "זהות + מערכת עיצוב"] },
   vorka:         { year: "2024", areas: ["branding", "redes"], hice: ["Identidad + manual de marca", "Identity + brand guidelines", "זהות + ספר מותג"] },
   lumina:        { year: "2025", areas: ["branding", "packaging"], hice: ["Identidad, manual y packaging", "Identity, guidelines and packaging", "זהות, ספר מותג ואריזות"] },
-  damePizza:     { year: "2025", areas: ["branding", "packaging"], hice: ["Identidad + packaging", "Identity + packaging", "זהות + אריזות"] },
+  damePizza:     { year: "2025", areas: ["branding", "packaging"], hice: ["Identidad, manual de marca y packaging", "Identity, brand guide and packaging", "זהות, ספר מותג ואריזות"] },
   narom:         { year: "2025", areas: ["branding", "packaging"], hice: ["Identidad + packaging", "Identity + packaging", "זהות + אריזות"] },
   cafeteria:     { year: "2025", areas: ["web", "branding"], hice: ["App de pedidos + design system", "Ordering app + design system", "אפליקציית הזמנות + מערכת עיצוב"] },
   mindy:         { year: "2026", areas: ["branding"], hice: ["Identidad + presentación de marca", "Identity + brand presentation", "זהות + מצגת מותג"] },
