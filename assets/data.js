@@ -46,8 +46,8 @@ const PROJECTS = [
    desc:"Campaña de concientización ambiental con ilustración vectorial y mensajes directos sobre el cuidado del planeta. Diseño con impacto social."},
 
   {id:"standUp", cover:"img/standup-mockup.webp", tipo:"cliente", title:"Stand Up — Asaf Yosef Molcho", cat:"Flyer · Story & Feed", grupo:"Publicidad", tools:["Photoshop","Figma"],
-   images:["img/standup-mockup.webp","img/standup-feed.webp","img/standup-story.webp","img/standup-hoy-samoa.webp"],
-   desc:"Flyer con las fechas de stand up de noviembre y diciembre 2026, adaptado a dos formatos: post para el feed (4:5) e historia de Instagram (9:16). Tipografía condensada de alto impacto y acento naranja sobre fondo negro. Incluye la historia del día del show (\"Hoy nos vemos acá\") para Samoa Bar, con foto de Asaf en escena."},
+   images:["img/standup-mockup.webp","img/standup-feed.webp","img/standup-story.webp","img/standup-hoy-samoa.webp","img/standup-janucah.webp"],
+   desc:"Flyer con las fechas de stand up de noviembre y diciembre 2026, adaptado a dos formatos: post para el feed (4:5) e historia de Instagram (9:16). Tipografía condensada de alto impacto y acento naranja sobre fondo negro. Incluye la historia del día del show (\"Hoy nos vemos acá\") para Samoa Bar, con foto de Asaf en escena. También la historia en hebreo para el show de Janucá en Beit Jabad (9/12), con la menorá como detalle en dorado."},
 
   {id:"greysAnatomy", inFolder:true, tipo:"academico", title:"Grey's Anatomy", cat:"Flyer & Poster", grupo:"Publicidad", tools:["Photoshop"],
    images:["img/greys-1.webp","img/greys-2.webp"],
