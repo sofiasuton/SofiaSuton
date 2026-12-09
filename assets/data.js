@@ -7,8 +7,7 @@
 const IMG = "https://media.base44.com/images/public/69fdf376bdd9b01b29ae43c0/";
 const PDF = "https://media.base44.com/files/public/69fdf376bdd9b01b29ae43c0/";
 
-const PHOTO = "img/sofia.webp";
-const PHOTO_ABOUT = "img/sofia-recibida.webp";
+const PHOTO = "img/sofia-recibida.webp";
 const WHATSAPP = "https://wa.me/5491123300347";
 const EMAIL = "sofiansuton@gmail.com";
 
