@@ -65,15 +65,6 @@ function talkBand() {
   return `<div class="talk-band"><div class="marquee"><div class="track">${w}${w}${w}${w}</div></div></div>`;
 }
 function enhanceHome() {
-  const h1 = $(".hero h1");
-  if (h1 && !h1.dataset.split) {
-    h1.dataset.split = 1; let k = 0;
-    const split = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) { const f = document.createDocumentFragment(); [...n.nodeValue].forEach(ch => { const s = document.createElement("span"); s.className = "ch"; s.style.animationDelay = (0.06 * k++ + .15) + "s"; s.textContent = ch; f.appendChild(s); }); n.replaceWith(f); }
-      else split(n);
-    });
-    split(h1);
-  }
   const lead = $(".hero .lead");
   if (lead && !$(".hero .rot")) {
     lead.insertAdjacentHTML("beforebegin", `<p class="rot display"><span>${X().pre}</span> <span class="rot-box"><span class="rot-w">${X().words[0]}</span></span></p>`);
@@ -103,14 +94,6 @@ function enhanceHome() {
     c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
   }, { passive: true });
   document.addEventListener("mouseout", e => { const c = e.target.closest(".featured .card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
-  /* botones magnéticos */
-  document.addEventListener("mousemove", e => {
-    $$(".hero .btn-primary, .contact .btn-primary").forEach(b => {
-      const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy;
-      const d = Math.hypot(dx, dy);
-      b.style.transform = d < 120 ? `translate(${dx * .18}px, ${dy * .25}px)` : "";
-    });
-  }, { passive: true });
 })();
 /* título de la pestaña cuando te vas */
 (() => {
@@ -208,7 +191,6 @@ const PAGES = {
         <div class="badge-loc"><span class="mono wine" style="font-size:.6rem">${h.role}</span><b>${h.location}</b></div>
       </div>
     </div></header>
-    ${marqueeProjects()}
 
     <section class="alt feat-sec"><div class="wrap">
       ${secHead(t.featured.label, t.featured.title, t.featured.titleAccent, `<a class="link-arrow" href="#/proyectos">${t.featured.viewAll} →</a>`, true)}
@@ -244,7 +226,6 @@ const PAGES = {
       ${secHead(ts.label, ts.title, ts.titleAccent, `<a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Testimonio">${ICON.mail} ${ts.leave}</a>`, true)}
       <div class="tests">${ts.items.map(([n, r, tx]) => `<div class="test rv"><span class="q">"</span><p>"${tx}"</p><span class="stars">★★★★★</span><div class="who"><span class="av">${n[0]}</span><span><b>${n}</b><small>${r}</small></span></div></div>`).join("")}</div>
     </div></section>
-    ${talkBand()}
     ${contactBlock()}`;
   },
 

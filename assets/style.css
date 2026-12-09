@@ -671,7 +671,6 @@ form.cf[hidden]{display:none}
 .talk-band .track span{font-size:clamp(3rem,8vw,6.5rem);color:transparent;-webkit-text-stroke:1.5px var(--wine);letter-spacing:-.01em}
 .talk-band .track span:nth-child(even){color:var(--wine);-webkit-text-stroke:0}
 .talk-band .track{animation-duration:60s}
-.hero .btn-primary,.contact .btn-primary{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
 .giant{font-family:Syne;font-weight:800;font-size:clamp(3.4rem,14.5vw,15rem);line-height:.85;letter-spacing:-.02em;text-align:center;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--wine) 55%,transparent);margin:2.4rem 0 .6rem;white-space:nowrap;user-select:none;transition:color .5s;overflow:hidden}
 .giant:hover{color:var(--wine)}
 @media (max-width:700px){
@@ -681,5 +680,3 @@ form.cf[hidden]{display:none}
   .lg-t{width:150px}
 }
 @media (prefers-reduced-motion:reduce){.hero h1 .ch{opacity:1;transform:none;animation:none}.stk{animation:none}}
-[dir="rtl"] .hero h1{direction:ltr;text-align:right}
-[dir="rtl"] .hero h1 .wine{margin-left:auto}
