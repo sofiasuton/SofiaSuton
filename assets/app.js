@@ -38,6 +38,89 @@ function md(text) {
 /* ---------- Proyectos visibles (los que tienen contenido) ---------- */
 const has = a => Array.isArray(a) && a.length > 0;
 const byId = id => PROJECTS.find(x => x.id === id);
+
+/* ===================== EXTRAS VISUALES ===================== */
+const XTRA = {
+  es: { pre: "Hago", words: ["marcas", "apps", "webs", "redes", "packaging"], logos: "Logos que diseñé", seeAll: "Ver todos", away: "👀 ¡Volvé! · Sofía Suton", talk: ["¿TENÉS UNA IDEA?", "HABLEMOS"], stickers: ["✦ Branding", "UX/UI", "ES · EN · עב"] },
+  en: { pre: "I make", words: ["brands", "apps", "websites", "social media", "packaging"], logos: "Logos I designed", seeAll: "See all", away: "👀 Come back! · Sofía Suton", talk: ["GOT AN IDEA?", "LET'S TALK"], stickers: ["✦ Branding", "UX/UI", "ES · EN · עב"] },
+  he: { pre: "אני יוצרת", words: ["מותגים", "אפליקציות", "אתרים", "רשתות", "אריזות"], logos: "לוגואים שעיצבתי", seeAll: "לכולם", away: "👀 חזרו! · Sofía Suton", talk: ["יש לכם רעיון?", "בואו נדבר"], stickers: ["✦ מיתוג", "UX/UI", "ES · EN · עב"] }
+};
+const X = () => XTRA[lang] || XTRA.es;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function marqueeProjects() {
+  const items = VISIBLE.filter(p => p.featured || p.sections).slice(0, 12);
+  const row = items.map(p => `<a href="#/proyectos/${p.id}" class="mq-it">${esc(L(p, "title").split(" — ")[0])}</a>`).join("");
+  return `<div class="mq-band" aria-label="Proyectos"><div class="marquee big"><div class="track">${row}${row}</div></div></div>`;
+}
+function logosStrip() {
+  const ids = (byId("logos") || {}).folder || [];
+  if (!ids.length) return "";
+  const tiles = ids.map(id => { const p = byId(id); return `<a class="lg-t" href="#/proyectos/${id}" title="${esc(L(p, "title"))}"><img loading="lazy" src="${thumb(coverOf(p).replace("-v.webp", ".webp"))}" alt="${esc(L(p, "title"))}"></a>`; }).join("");
+  return `<section class="logos-sec"><div class="wrap lg-head rv"><span class="mono">${X().logos}</span><a class="link-arrow" href="#/proyectos/logos">${X().seeAll} →</a></div>
+    <div class="marquee logos"><div class="track rev">${tiles}${tiles}</div></div></section>`;
+}
+function talkBand() {
+  const w = X().talk.map(t => `<span>${t}</span>`).join("");
+  return `<div class="talk-band"><div class="marquee"><div class="track">${w}${w}${w}${w}</div></div></div>`;
+}
+function enhanceHome() {
+  const h1 = $(".hero h1");
+  if (h1 && !h1.dataset.split) {
+    h1.dataset.split = 1; let k = 0;
+    const split = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment(); [...n.nodeValue].forEach(ch => { const s = document.createElement("span"); s.className = "ch"; s.style.animationDelay = (0.06 * k++ + .15) + "s"; s.textContent = ch; f.appendChild(s); }); n.replaceWith(f); }
+      else split(n);
+    });
+    split(h1);
+  }
+  const lead = $(".hero .lead");
+  if (lead && !$(".hero .rot")) {
+    lead.insertAdjacentHTML("beforebegin", `<p class="rot display"><span>${X().pre}</span> <span class="rot-box"><span class="rot-w">${X().words[0]}</span></span></p>`);
+    let i = 0; const w = $(".hero .rot-w");
+    if (!RM) clearInterval(window.__rot), window.__rot = setInterval(() => {
+      if (!document.body.contains(w)) return clearInterval(window.__rot);
+      w.classList.add("out");
+      setTimeout(() => { i = (i + 1) % X().words.length; w.textContent = X().words[i]; w.classList.remove("out"); w.classList.add("in2"); setTimeout(() => w.classList.remove("in2"), 450); }, 320);
+    }, 2200);
+  }
+  const ph = $(".hero .photo");
+  if (ph && !ph.querySelector(".stk")) ph.insertAdjacentHTML("beforeend", X().stickers.map((s, i) => `<span class="stk stk${i}">${s}</span>`).join(""));
+  $$(".hero .stats b[data-count]").forEach(b => {
+    if (RM || b.dataset.done) return; b.dataset.done = 1;
+    const m = b.dataset.count.match(/(\d+)(.*)/); if (!m) return;
+    const end = +m[1], suf = m[2], t0 = performance.now(), dur = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+/* tarjetas destacadas: segunda imagen + leve inclinación 3D */
+(() => {
+  if (!matchMedia("(pointer: fine)").matches || RM) return;
+  document.addEventListener("mousemove", e => {
+    const c = e.target.closest(".featured .card"); if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+  }, { passive: true });
+  document.addEventListener("mouseout", e => { const c = e.target.closest(".featured .card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
+  /* botones magnéticos */
+  document.addEventListener("mousemove", e => {
+    $$(".hero .btn-primary, .contact .btn-primary").forEach(b => {
+      const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy;
+      const d = Math.hypot(dx, dy);
+      b.style.transform = d < 120 ? `translate(${dx * .18}px, ${dy * .25}px)` : "";
+    });
+  }, { passive: true });
+})();
+/* título de la pestaña cuando te vas */
+(() => {
+  let saved = "";
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { saved = document.title; document.title = X().away; }
+    else if (saved) { document.title = saved; saved = ""; }
+  });
+})();
+
 const L = (p, k) => (TR[p.id] && TR[p.id][lang] && TR[p.id][lang][k]) || p[k];
 const LI = () => ({ es: 0, en: 1, he: 2 })[lang] || 0;
 const catOf = p => (p.areas && p.areas.length) ? AREA_ORDER.filter(a => p.areas.includes(a)).map(a => AREAS[lang][a]).join(" · ") : L(p, "cat");
@@ -63,12 +146,14 @@ const GROUPS = ["Apps", "Publicidad", "Branding", "Editorial", "Redes", "3D", "O
 const waDecorate = () => $$('a.btn[href^="https://wa.me"]').forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", ICON.wa); });
 
 /* ---------- Bloques compartidos ---------- */
+const altOf = p => { const c = coverOf(p); const pool = (p.sections ? p.sections.flatMap(s => s.imgs) : []).concat(p.images || []); return pool.find(x => x && x !== c && x !== p.hero) || null; };
 const card = p => {
   const cover = coverOf(p), f = T().projects.fmt;
   const tag = has(p.folder) ? f.folder : has(p.flip) ? f.flip : has(p.videos) ? f.video : p.phone && has(p.phone.feed) ? f.feed : p.pdf ? f.pdf : p.link ? (p.grupo === "Apps" ? f.app : f.web) : f.gallery;
   return `<article class="card rv" data-id="${p.id}" tabindex="0">
     <div class="thumb">
       ${has(p.folder) && !p.cover ? `<div class="collage${(p.collage || []).length === 2 ? " two" : ""}">${(p.collage || p.folder.slice(0, 4)).map(id => `<img loading="lazy" src="${thumb(coverOf(byId(id)))}" alt="${esc(L(byId(id), "title"))}">`).join("")}</div>` : cover ? `<img loading="lazy" src="${thumb(cover)}" alt="${esc(L(p, "title"))}">` : `<video src="${src(p.videos[0])}#t=1" muted playsinline preload="metadata"></video>`}
+      ${p.featured ? (alt => alt ? `<img class="alt" loading="lazy" src="${thumb(alt)}" alt="">` : "")(altOf(p)) : ""}
       ${p.tipo === "cliente" ? tipoTag(p) : ""}<span class="tag">${tag}</span>
     </div>
     <div class="cmeta"><p class="mono">${esc(catOf(p))}</p>${p.year ? `<span class="mono cyear">${p.year}</span>` : ""}</div><h3>${esc(L(p, "title"))}</h3>${hiceOf(p) ? `<p class="chice">${esc(hiceOf(p))}</p>` : ""}</article>`;
@@ -123,11 +208,13 @@ const PAGES = {
         <div class="badge-loc"><span class="mono wine" style="font-size:.6rem">${h.role}</span><b>${h.location}</b></div>
       </div>
     </div></header>
+    ${marqueeProjects()}
 
     <section class="alt feat-sec"><div class="wrap">
       ${secHead(t.featured.label, t.featured.title, t.featured.titleAccent, `<a class="link-arrow" href="#/proyectos">${t.featured.viewAll} →</a>`, true)}
       <div class="featured">${feat.map(card).join("")}</div>
     </div></section>
+    ${logosStrip()}
 
     <section id="sobre-mi"><div class="wrap">
       ${secHead(a.label, a.title, a.titleAccent, "", true)}
@@ -157,6 +244,7 @@ const PAGES = {
       ${secHead(ts.label, ts.title, ts.titleAccent, `<a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Testimonio">${ICON.mail} ${ts.leave}</a>`, true)}
       <div class="tests">${ts.items.map(([n, r, tx]) => `<div class="test rv"><span class="q">"</span><p>"${tx}"</p><span class="stars">★★★★★</span><div class="who"><span class="av">${n[0]}</span><span><b>${n}</b><small>${r}</small></span></div></div>`).join("")}</div>
     </div></section>
+    ${talkBand()}
     ${contactBlock()}`;
   },
 
@@ -534,6 +622,7 @@ function route() {
   $("#links").classList.remove("open");
   window.scrollTo(0, 0);
   bindPage();
+  if (key === "home") enhanceHome();
   fitTitles();
   rtlArrows();
 }
