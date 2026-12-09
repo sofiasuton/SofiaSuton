@@ -37,6 +37,8 @@ const TR = {
           he: { cat: "לוגו", desc: "לוגו בצורת גלולה עם נקודה כחולה שמסמנת \"אתה כאן\", לאפליקציית ניידות." } },
   logoTalcual: { en: { cat: "Logo", desc: "Symbol of stacked speech bubbles and a lowercase wordmark, direct and friendly." },
           he: { cat: "לוגו", desc: "סמל של בועות דיבור מוערמות ולוגוטייפ באותיות קטנות, ישיר וידידותי." } },
+  masTrabajos: { en: { title: "More work", cat: "Misc · Folder", desc: "Other work: a coffee shop app, the Mindy presentation, an infographic, pieces for Ot Hayim and 3D modeling for Or Cortinas." },
+          he: { title: "עוד עבודות", cat: "שונות · תיקייה", desc: "עבודות נוספות: אפליקציה לבית קפה, המצגת של Mindy, אינפוגרפיקה, עבודות ל-Ot Hayim ומידול תלת-ממד ל-Or Cortinas." } },
   conceptosPublicidad: { en: { title: "Advertising concepts", cat: "Advertising · Folder", desc: "Conceptual ad pieces made at university about real brands and series. They are not commissions from those brands." },
           he: { title: "קונספטים פרסומיים", cat: "פרסום · תיקייה", desc: "עבודות פרסום קונספטואליות שנעשו בלימודים על מותגים וסדרות אמיתיים. אלה לא הזמנות של המותגים עצמם." } },
   cocaCola: { en: { cat: "Advertising", desc: "Advertising concept for Coca-Cola that merges the brand's iconography with modern, emotional visual compositions." },

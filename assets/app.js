@@ -134,6 +134,7 @@ const PAGES = {
       <div class="about">
         <div class="rv">
           <p class="txt">${a.p1}</p><p class="txt">${a.p2}</p>
+          ${typeof PHOTO_ABOUT !== "undefined" ? `<figure class="about-photo"><img src="${src(PHOTO_ABOUT)}" alt="Sofía Suton" loading="lazy"></figure>` : ""}
         </div>
         <div class="rv">
           <div class="box"><span class="mono">${a.languages}</span>
@@ -359,6 +360,7 @@ function drawCase(p) {
       ${p.tools.length ? `<div class="tools">${p.tools.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
       <p>${esc(L(p, "desc"))}</p>
       ${notaOf(p)}
+      ${p.proceso ? (pr => `<div class="case-proc">${[["a", t.procA], ["b", t.procB], ["c", t.procC]].map(([k, lab], i) => `<div><span class="mono wine">${String(i + 1).padStart(2, "0")} · ${lab}</span><p>${esc(pr[k])}</p></div>`).join("")}</div>`)(p.proceso[lang] || p.proceso.es) : ""}
       <nav class="case-toc">${p.sections.map((s, i) => `<a href="#" data-sec="${i}"><span class="mono">${String(i + 1).padStart(2, "0")}</span>${esc(secT(s))}</a>`).join("")}</nav>
     </div>
     ${p.sections.map((s, i) => `<section class="case-sec" id="sec${i}">
@@ -783,3 +785,6 @@ function autoScrollPhones() {
     requestAnimationFrame(step);
   });
 }
+
+/* GoatCounter: contar también las vistas de la navegación por # */
+window.addEventListener("hashchange", () => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + location.hash.replace(/^#/, "") }); });

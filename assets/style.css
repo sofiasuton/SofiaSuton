@@ -91,7 +91,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .cred a{color:var(--wine);font-size:.8rem;margin-top:auto}
 
 /* CARDS */
-.featured{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .card{cursor:pointer;position:relative}
 .card .thumb{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);position:relative}
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
@@ -626,3 +626,9 @@ form.cf[hidden]{display:none}
 .zx{top:2vh;right:2vw}
 .zoom .zc{position:absolute;bottom:2.5vh;left:50%;transform:translateX(-50%);color:#fff;font-size:.72rem;opacity:.8}
 @media (max-width:700px){.case-grid,.case-grid.c1,.case-grid.c3{grid-template-columns:1fr}.case-grid.c4{grid-template-columns:repeat(2,1fr)}.case-sec{padding:1.2rem 1rem .3rem}}
+
+.case-proc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin:1.4rem 0 .4rem;padding:1.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case-proc p{margin:.45rem 0 0;font-size:.93rem;line-height:1.55}
+.about-photo{margin:1.6rem 0 0;max-width:340px;transform:rotate(-2deg)}
+.about-photo img{width:100%;display:block;border-radius:18px;box-shadow:0 18px 40px rgba(60,20,30,.18);border:8px solid #fff}
+@media (max-width:700px){.case-proc{grid-template-columns:1fr;gap:1rem}.about-photo{max-width:260px}}

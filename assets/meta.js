@@ -10,6 +10,7 @@ const DESTACADOS = ["sueter7", "orCortinas", "barracas"]; // casos grandes arrib
 const BRANDS_NOTE = ["Ejercicio académico, sin relación con las marcas mencionadas.", "Academic exercise, not affiliated with the brands shown.", "תרגיל אקדמי, ללא קשר למותגים המוצגים."];
 const META = {
   safa:          { year: "2026", areas: ["web"], hice: ["UX/UI y desarrollo de la app", "UX/UI and app build", "UX/UI ופיתוח האפליקציה"] },
+  masTrabajos: { areas: ["branding"] },
   conceptosPublicidad: { year: "2025", areas: ["publicidad"], hice: ["5 piezas de campaña gráfica", "5 print campaign pieces", "5 עבודות קמפיין"], nota: BRANDS_NOTE },
   cocaCola:      { year: "2025", areas: ["publicidad"], nota: BRANDS_NOTE },
   nike:          { year: "2025", areas: ["publicidad"], nota: BRANDS_NOTE },
