@@ -129,7 +129,7 @@ const GROUPS = ["Apps", "Publicidad", "Branding", "Editorial", "Redes", "3D", "O
 const waDecorate = () => $$('a.btn[href^="https://wa.me"]').forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", ICON.wa); });
 
 /* ---------- Bloques compartidos ---------- */
-const altOf = p => { const c = coverOf(p); const pool = (p.sections ? p.sections.flatMap(s => s.imgs) : []).concat(p.images || []); return pool.find(x => x && x !== c && x !== p.hero) || null; };
+const altOf = p => { if (p.hoverImg) return p.hoverImg; const c = coverOf(p); const pool = (p.sections ? p.sections.flatMap(s => s.imgs) : []).concat(p.images || []); return pool.find(x => x && x !== c && x !== p.hero) || null; };
 const card = p => {
   const cover = coverOf(p), f = T().projects.fmt;
   const tag = has(p.folder) ? f.folder : has(p.flip) ? f.flip : has(p.videos) ? f.video : p.phone && has(p.phone.feed) ? f.feed : p.pdf ? f.pdf : p.link ? (p.grupo === "Apps" ? f.app : f.web) : f.gallery;
